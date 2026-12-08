@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くだもの収穫｜生成AI研修デモ</title></head>
+<body style="font-family:system-ui,sans-serif;margin:2rem;background:#fff9e9;color:#272c30">
+<main><h1>くだもの収穫</h1><p id="status" role="status">研修デモを準備しています…</p><noscript>研修デモで遊ぶには JavaScript を有効にしてください。</noscript></main>
+<script>
+(async()=>{
+  const edits=[[488,505,"｜生成AI研修デモ"],[12464228,12464394,"生成AI研修 ｜ おためし版<\/p><h1>ゲームの準備<\/h1><p class=\"lead\">森か畑をえらび、美紀・英之・一臣の3人で遊んでみましょう。<\/p><\/div><span class=\"version\">研修デモ"],[12467594,12468209," hidden><button id=\"saveSettings\" class=\"button quiet\">設定をファイルに保存<\/button><button id=\"loadSettings\" class=\"button quiet\">設定を読みこむ<\/button><input id=\"settingsFile\" type=\"file\" accept=\".json,application/json\" hidden><\/div><p class=\"privacy-note\">研修用のサンプル名です。氏名・写真・途中経過は保存しません。ページを開き直すと最初の状態に戻ります"],[14152380,14152493,"[\"美紀\",\"英之\",\"一臣\"].map(name=>({name,photo:null,inputMode:\"direct\",harvestMode:\"touch\"})),sound:fals"],[14158414,14158472,"async()=>null,save:async()=>undefined"],[14266400,14266448,"disabled=true;photoButton.title=\"研修デモでは写真を使いません\""],[14288137,14288209,"あそぶ場所をえらんだら「ゲームを はじめる」を押してください"],[14305895,14305967,"あそぶ場所をえらんだら「ゲームを はじめる」を押してください"]];
+  const baseHash="660cfc1b2bdd763967180ee894e0618ab103e3dc9a3ec45186ff9bd89257cf9f",demoHash="a6714ba538fcbb2f5af1fb9a2a1931c48638a508aeffd9e785b9559a6c5dfa05";
+  const mirror="https://raw.githubusercontent.com/kamekamelab/fruit-harvest/e9692344b1e7ce60186e327f9bc4cf5f5088edb6/index.html";
+  const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+  async function load(source) {
+    const r=await fetch(source,{credentials:"omit"});
+    if(!r.ok)throw Error("Could not load the public game: "+r.status);
+    const b=new Uint8Array(await r.arrayBuffer());
+    if(await hash(b)!==baseHash)throw Error("Unexpected release version");
+    return b;
+  }
+  let base;
+  try{base=await load("../index.html");}catch{base=await load(mirror);}
+  const enc=new TextEncoder(), parts=[];let cursor=0;
+  for(const [start,end,sub] of edits){parts.push(base.subarray(cursor,start),enc.encode(sub));cursor=end;}
+  parts.push(base.subarray(cursor));
+  const out=new Uint8Array(parts.reduce((n,part)=>n+part.length,0));let n=0;
+  for(const part of parts){out.set(part,n);n+=part.length;}
+  if(await hash(out)!==demoHash)throw Error("Unexpected demo contents");
+  const app=new TextDecoder("utf-8",{fatal:true}).decode(out);
+  document.open();document.write(app);document.close();
+})().catch(error=>{
+  console.error(error);
+  document.getElementById("status").textContent="研修デモを読み込めませんでした。接続を確認し、ページを開き直してください。";
+});
+</script></body></html>
