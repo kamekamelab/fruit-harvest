@@ -108,7 +108,57 @@
 .take-return{align-self:start;margin-top:.25rem}
 .take-ghost{width:clamp(2.5rem,6vw,4.2rem);height:clamp(2.5rem,6vw,4.2rem)}
 @media(max-height:480px) and (orientation:landscape){.take-fruit{min-height:75px}.take-fruit .fruit-line{min-height:1.8rem}.take-fruit .fruit-line .fig-slot{width:clamp(1.55rem,3.8vw,2.5rem);height:clamp(1.55rem,3.8vw,2.5rem)}}
-</style><style id="roster-style">
+</style><style>
+/* A strong outline identifies a real control, never a correct answer. */
+#play .type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.36rem,1.8vw,1.05rem);margin:.55rem 0 .25rem}
+#play .type[data-options="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play .type .v10-fruit-choice{display:grid;justify-items:center;align-content:center;gap:.12rem;min-width:0;width:100%;min-height:clamp(112px,29vw,225px);padding:.38rem .12rem .55rem;background:#fff9eb;border:3px solid #745644;border-radius:1.02rem;color:#2f2520;font-size:clamp(1.08rem,4vw,2.05rem)}
+#play .type .v10-fruit-choice .tray-icon{display:block;width:clamp(72px,24vw,175px);height:clamp(72px,24vw,175px);max-width:100%;pointer-events:none;transform:scale(1.09)}
+#play .type .v10-fruit-choice[aria-pressed=true]{background:#d4efdc;border-color:#246454}
+.v10-step{display:inline-flex;justify-content:center;align-items:center;gap:.32rem;background:#125c4b;color:#fff;border-radius:.58rem;padding:.2rem .52rem;font-size:clamp(.88rem,2.5vw,1.08rem);line-height:1.3;font-weight:850;max-width:100%}
+.order-count-panel{text-align:center}
+.order-count-panel .qty{display:grid;grid-template-columns:1fr minmax(1.5ch,auto) 1fr;gap:.45rem;align-items:stretch;max-width:27rem;margin:.32rem auto}
+.order-count-panel .qty .v10-qty:first-child{grid-column:1}
+.order-count-panel .qty .v10-qty:last-child{grid-column:3}
+.order-count-panel .qty button{min-height:64px;padding:.24rem .1rem;border-width:3px;font-size:clamp(.94rem,3.75vw,1.35rem);line-height:1.12}
+.order-count-panel .qty button span{display:block;font-size:1.45em}
+.order-count-panel .qty strong{align-self:center;font-size:clamp(1.35rem,6vw,2.6rem);white-space:nowrap}
+.order-count-panel .fruit-line{justify-content:center}
+#play .take-board [data-next=true]{border:3px solid #176351;background:#e4f4e9}
+.take-board .take-cue{display:block;margin:0 0 .26rem}
+.take-board .take-cue[hidden]{display:none}
+#play #take-plate[data-ready=true]{border:3px solid #125c4b;background:#dcf2e2;box-shadow:inset 0 0 0 5px white}
+#play #take-plate[data-ready=true]>span:first-child{align-self:start;justify-self:center;margin-bottom:.16rem}
+#play #take-plate[data-ready=false]>span:first-child{color:#3c605b;background:transparent}
+#play #actions .v10-main{order:-1;flex:1 1 100%;min-height:58px;border:3px solid #1e5145}
+#play #actions .v10-write{order:-2;flex:1 1 100%;min-height:54px;background:#fff0ce;border:3px solid #946525;color:#412e18;font-size:clamp(1.05rem,3vw,1.45rem)}
+#play #actions .sub{flex:0 1 auto;font-size:.88rem;min-height:44px}
+#play .fold-touch{width:min(100%,33rem);border:3px solid #1c664e;background:#ecf6e8;box-shadow:inset 0 0 0 3px white}
+#play .fold-touch .actual-crepe{position:relative}
+#play .v10-touch-hint{position:absolute;right:1%;top:57%;z-index:5;pointer-events:none;background:#125c4b;color:white;border:2px solid white;border-radius:.6rem;padding:.2rem .45rem;font-size:clamp(.77rem,2.6vw,1.1rem);font-weight:800;line-height:1.25}
+#play .v10-touch-hint.is-roll{top:auto;bottom:4%}
+#play .fold-touch-label{padding:.31rem .7rem;background:#285f52;color:#fff;border-radius:.55rem}
+#play .fold-touch[aria-pressed=true]{outline:4px solid #136a91;outline-offset:2px}
+@media (max-height:500px) and (orientation:landscape){
+  #play .type .v10-fruit-choice{min-height:clamp(102px,39dvh,160px)}
+  #play .type .v10-fruit-choice .tray-icon{width:clamp(71px,27dvh,130px);height:clamp(71px,27dvh,130px)}
+  #play .turn-row{margin:.1rem 0}
+  #play .turn-wrap{padding:0}
+  #play #note{margin:.1rem 0;min-height:0}
+  #play #take-plate{min-height:100px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  body{padding:.38rem .65rem}
+  #play .turn-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .65rem;align-items:center}
+  #play .turn-row{padding:.15rem .2rem;margin:.04rem 0}
+  #play .turn-row li{padding:.11rem .38rem}
+  #play .turn-now{grid-column:1/-1;display:flex;flex-flow:row nowrap;font-size:.9rem;gap:.65rem}
+  #play .turn-face{width:1.3rem;height:1.3rem;flex:none}
+  #play .type .v10-fruit-choice{min-height:110px;padding:.21rem .12rem;font-size:clamp(1rem,3vw,1.45rem)}
+  #play .type .v10-fruit-choice .tray-icon{width:clamp(82px,23dvh,106px);height:clamp(82px,23dvh,106px)}
+}
+</style>
+<style id="roster-style">
 .cr-roster-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;margin-bottom:.75rem}.cr-roster-row{min-width:0;border:1px solid #bba49c;border-radius:1rem;padding:.75rem;display:grid;gap:.4rem;background:#fffdf7}.cr-roster-row label{display:grid;gap:.15rem}.cr-roster-row :is(input,select,button){font:inherit;min-width:0;max-width:100%;min-height:44px}.cr-roster-row input[type=file]{padding:.25rem 0}.cr-roster-avatar{width:88px;height:88px;border:1px solid #bbab91;border-radius:1rem;background:#fff3d7;display:grid;place-items:center;font-size:3rem;overflow:hidden}.cr-roster-avatar img{width:100%;height:100%;object-fit:cover}.cr-roster button{min-height:44px}.cr-roster :focus-visible{outline:3px solid #1a5b79;outline-offset:2px}
 
 </style><script>((root,factory)=>{const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.ClassroomRosterAdapter=api})(globalThis,()=>{
@@ -444,25 +494,25 @@ function renderOrder(){
  const i=draft.slot, row=draft.lines[i], other=draft.lines[1-i], first=i===0;
  const ordinal=first?"1つめ":"2つめ";
  function switchView(slot,editing){draft.slot=slot;draft.editing=editing;render()}
- status("おきゃくさん",draft.editing?fruits[row.id]+"を なんこ？":ordinal+"の くだものを えらぼう",draft.editing?"＋と −で かずを きめよう。":"くだものを ひとつ えらぼう。");
+ status("おきゃくさん",draft.editing?fruits[row.id]+"を なんこ？":ordinal+"の くだものを えらぼう",draft.editing?"かずを きめたら、みどりの ボタン。":"すきな くだものを タッチ。");
  if(!draft.editing){
-   const choices=document.createElement("div");choices.className="type";
+   const choices=document.createElement("div");choices.className="type";choices.dataset.options=first?"3":"2";
    for(const [id,name] of Object.entries(fruits)){
      if(!first&&other.id===id)continue;
-     target(choices,icon(id,true)+"<br>"+name,()=>{
+     target(choices,icon(id,true)+"<span>"+name+"</span>",()=>{
        if(first&&other.id===id){other.id=null;other.count=1;}
        row.id=id;switchView(i,true);
-     },{label:name+"を えらぶ"});
+     },{cls:"v10-fruit-choice",label:name+"を えらぶ"});
    }
    $("content").append(choices);
  }else{
-   const panel=document.createElement("section");panel.className="bin";
+   const panel=document.createElement("section");panel.className="bin order-count-panel";
    panel.innerHTML='<div style="text-align:center"><span class="v8-order-art">'+icon(row.id,true)+'</span></div>';
    const q=document.createElement("div");q.className="qty";
    const max=Math.min(caps.ingredientCap,caps.totalCap-other.count);
-   target(q,"−",()=>{row.count--;render()},{label:fruits[row.id]+"の注文をへらす",disabled:row.count<=1});
+   target(q,"<span>−</span>へらす",()=>{row.count--;render()},{cls:"v10-qty",label:fruits[row.id]+"の注文をへらす",disabled:row.count<=1});
    if(!pictorial)q.insertAdjacentHTML("beforeend","<strong>"+row.count+"こ</strong>");
-   target(q,"＋",()=>{row.count++;render()},{label:fruits[row.id]+"の注文をふやす",disabled:row.count>=max});
+   target(q,"<span>＋</span>ふやす",()=>{row.count++;render()},{cls:"v10-qty",label:fruits[row.id]+"の注文をふやす",disabled:row.count>=max});
    panel.append(q);panel.insertAdjacentHTML("beforeend",dots(row.id,row.count));
    $("content").append(panel);
    target($("actions"),first?"これで きめる":"ちゅうもん する",()=>{
@@ -471,7 +521,7 @@ function renderOrder(){
      const order=R.validOrder(lines,orderer(),maker(),Math.min(orderer().stage,maker().stage));
      if(!order.ok){announce(order.message);return;}
      s.request=lines;setPhase("take");
-   },{cls:"primary"});
+   },{cls:"primary v10-main"});
  }
  if(draft.editing||!first){
    target($("actions"),"もどる",()=>draft.editing?switchView(i,false):switchView(0,true),{label:"もどる"});
@@ -551,7 +601,7 @@ function takeDrag(el,i){
 }
 function renderTake(){
  const i=takePos(),r=s.request[i],spare=spareSupply();
- status("おみせの ひと","ちゅうもんの 数だけ とろう",chosen()?"くだものを えらんで、おさらに うつそう。":"くだものを タッチしてから おさらを タッチ。おさらの ほうへ すこし うごかしても いいよ。");
+ status("おみせの ひと","ちゅうもんの 数だけ とろう",chosen()?"くだものを えらんで、スイッチ。":"タッチでも、ドラッグでも できるよ。");
  const e=document.createElement("div");e.className="take-board";$("content").append(e);
  e.addEventListener("pointerdown",ev=>{if(!ev.isPrimary){ev.preventDefault();ev.stopImmediatePropagation();}},true);
  const card=document.createElement("div");card.className="take-card";
@@ -559,6 +609,8 @@ function renderTake(){
  e.append(card);
  const sources=document.createElement("section");sources.className="take-sources";sources.innerHTML="<h3>くだものトレー</h3>";
  const area=document.createElement("section");area.className="take-plate-area";area.innerHTML="<h3>おさら</h3>";
+ const from=document.createElement("span");from.className="take-cue v10-step";
+ from.textContent=chosen()?"① くだものを えらぶ":"① トレーを タッチ";sources.append(from);
  s.request.forEach((item,j)=>{
   const available=item.count+(spare?2:0)-s.stock[j];
   // Individual icons show what is actually available, rather than automatically filling an answer.
@@ -567,7 +619,7 @@ function renderTake(){
     if(chosen()){takePiece(j);return;}
     s.takeSelected=j;
     for(const x of sources.querySelectorAll(".take-fruit"))x.dataset.selected=String(x===f);
-    plate.dataset.ready="true";announce(fruits[item.id]+"を えらびました。おさらに のせよう。");
+    showTakeCue(true);announce(fruits[item.id]+"を えらびました。おさらに のせよう。");
   },{cls:"take-fruit",label,disabled:available<=0});
   f.dataset.selected=String(s.takeSelected===j);takeDrag(f,j);
  });
@@ -591,11 +643,20 @@ function renderTake(){
  const placed=s.request.map((item,j)=>s.stock[j]?fruits[item.id]+" "+s.stock[j]+"こ":"").filter(Boolean).join("、");
  plate.setAttribute("aria-label",(chosen()?"おさら":"おさらに のせる")+(placed?"。おさらの中："+placed:""));
  if(!chosen())plate.setAttribute("aria-labelledby","take-plate-action");
- cue.id="take-plate-action";cue.textContent=chosen()?"おさら":"おさらに のせる";
+ cue.id="take-plate-action";
+ function showTakeCue(picked){
+  sources.dataset.next=String(!picked);area.dataset.next=String(picked);from.hidden=picked;
+  plate.dataset.ready=String(picked);
+  cue.textContent=picked?"② ここを タッチ":"";
+  cue.classList.toggle("v10-step",picked);
+ }
+ if(!chosen())plate.setAttribute("aria-labelledby", "take-plate-label");
+ const plateLabel=document.createElement("span");plateLabel.hidden=true;plateLabel.id="take-plate-label";plateLabel.textContent="おさらに のせる";area.append(plateLabel);
+ showTakeCue(plate.dataset.ready==="true");
  if(placed){const readout=document.createElement("span");readout.id="take-plate-description";readout.hidden=true;readout.textContent=placed;area.append(readout);plate.setAttribute("aria-describedby",readout.id);}
  area.append(corrections);
  e.append(sources,area);
- if(spare)target($("actions"),"とれた 数を たしかめる",testCount,{cls:"primary"});
+ if(spare)target($("actions"),"とれた 数を たしかめる",testCount,{cls:"primary v10-main",disabled:s.stock[i]===0});
 }
 // Use actual stock, never a computed total, until the teacher asks to reveal it.
 function resultIngredientMarkup(compact=false){
@@ -632,7 +693,7 @@ function math(){
 const writingByCustomer=new WeakMap();
 function writingEntry(){
  if(s.lv!==2&&s.lv!==3)return;
- const b=button('しきを かく',openWriting,'sub'); b.id='writing-open';b.setAttribute('aria-label','しきを かく');$('actions').append(b);
+ const b=target($('actions'),'しきを かく',openWriting,{cls:'v10-write'}); b.id='writing-open';
 }
 function openWriting(){
  if(!s||(s.lv!==2&&s.lv!==3)||$('modal').open||$('writing-dialog'))return;
@@ -685,11 +746,11 @@ function openWriting(){
 
 function renderCombine(){
  status("おみせの ひと","2つを あわせよう","ちゅうもんと おなじだけ そろいました。");tray();
- target($("actions"),"あわせる",()=>setPhase("combined"),{cls:"primary"});
+ target($("actions"),"あわせる",()=>setPhase("combined"),{cls:"primary v10-main"});
 }
 function renderResult(){
  status("おみせの ひと","くだものを かぞえよう",s.delta?"ちゅうもんの 数に へらせました。":"くだものを あわせました。");tray();math();writingEntry();
- target($("actions"),"クレープに のせる",()=>setPhase("wrapMove"),{cls:"primary"});
+ target($("actions"),"クレープに のせる",()=>setPhase("wrapMove"),{cls:"primary v10-main"});
  if(s.phase==="combined"&&s.lv>1&&total(s.request)>2)$("actions").append(button("先生：いたずら",showOrderChange,"sub"));
 }
 const trickPips=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
@@ -756,7 +817,9 @@ function renderWrap(){
  status("おみせの ひと",isHalf?"くるっと まこう":"はしを かぶせよう",isHalf?"タッチして、そのまま くるっと まきます。":"タッチして、みぎの はしを くだものに かぶせます。");
  const go=()=>setPhase(isHalf?"folded":"wrapRight");
  const elt=target($("content"),"",go,{cls:"fold-touch",label:isHalf?"クレープを まく":"はしを かぶせる"});
- elt.append(foldScene(isHalf?"half":"open"));
+ const drawing=foldScene(isHalf?"half":"open"),touch=document.createElement("span");
+ touch.className="v10-touch-hint"+(isHalf?" is-roll":"");touch.setAttribute("aria-hidden","true");touch.textContent=isHalf?"↶ ここを タッチ":"← ここを タッチ";
+ drawing.append(touch);elt.append(drawing);
  const tag=document.createElement("span");tag.className="fold-touch-label";tag.textContent=isHalf?"くるっと まく":"はしを かぶせる";elt.append(tag);
  let start=null, suppressClick=false;
  elt.addEventListener("pointerdown",e=>{
@@ -782,8 +845,9 @@ function render(){
   $("actions").append(button("じゅんばんを まぜて はじめる",()=>create(trial),"primary"),button("スタートにもどる",leaveRound));
  }else if(s.phase==="folded"){
   status("おみせの ひと","クレープが できた！","かみに いれて、おきゃくさんに わたそう。");
-  $("content").append(foldScene("folded"));
-  target($("actions"),"かみに いれて わたす",()=>setPhase("delivered"),{cls:"primary"});
+  const wrap=target($("content"),"",()=>setPhase("delivered"),{cls:"fold-touch",label:"かみに いれて わたす"});
+  wrap.append(foldScene("folded"));
+  const tag=document.createElement("span");tag.className="fold-touch-label";tag.textContent="かみに いれて わたす";wrap.append(tag);
  } else {
   status("おきゃくさん","できた！！","ありがとう。つぎの おきゃくさんを よぼう。");
   $("content").append(foldScene("wrapped"));
