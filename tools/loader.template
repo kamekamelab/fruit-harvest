@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title></head>
+<body style="font-family:system-ui,sans-serif;margin:2rem;background:#fff9e9;color:#272c30">
+<main><h1>__TITLE__</h1><p id="status" role="status">ゲームの準備をしています…</p><noscript>JavaScript を有効にしてください。</noscript></main>
+<script>
+(async()=>{
+ const m=__META__;
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ const r=await fetch(m.source,{credentials:'omit',mode:'same-origin',redirect:'error'});
+ if(!r.ok)throw Error('Missing game data: '+r.status);
+ const src=new Uint8Array(await r.arrayBuffer());
+ if(await sha(src)!==m.base)throw Error('Unexpected game data');
+ const enc=new TextEncoder(),parts=[];let cursor=0;
+ for(const [a,b,c] of m.edits){parts.push(src.subarray(cursor,a),enc.encode(c));cursor=b;}
+ parts.push(src.subarray(cursor));
+ const out=new Uint8Array(parts.reduce((n,b)=>n+b.length,0));let pos=0;
+ for(const part of parts){out.set(part,pos);pos+=part.length;}
+ if(await sha(out)!==m.target)throw Error('Unexpected game version');
+ if(new URLSearchParams(location.search).get('download')==='1'){
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([out],{type:'text/html;charset=utf-8'}));link.download=m.filename;
+  link.textContent='オフライン版をダウンロード';document.getElementById('status').replaceChildren(link);
+  return;
+ }
+ const game=new TextDecoder('utf-8',{fatal:true}).decode(out);
+ document.open();document.write(game);document.close();
+})().catch(e=>{console.error(e);document.getElementById('status').textContent='ゲームを準備できませんでした。通信環境を確かめ、ページを開き直してください。';});
+</script></body></html>

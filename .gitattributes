@@ -1,0 +1,4 @@
+assets/base-v1.8.0.txt -text
+*.py text eol=lf
+*.template text eol=lf
+*.html text eol=lf
