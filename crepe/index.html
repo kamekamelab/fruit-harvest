@@ -1,6 +1,9 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>くれーぷやさん</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"><title>くれーぷやさん</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}:root{font:100%/1.35 system-ui,sans-serif;background:#fff8ea;color:#332e28}body{max-width:66rem;margin:auto;padding:clamp(.55rem,2vw,1.4rem)}header,footer,.actions,.qty{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:.2rem 0}h1{font-size:clamp(1.3rem,4vw,2.3rem)}h2{font-size:clamp(1.15rem,3vw,1.65rem)}button,select,input{font:inherit;color:inherit;background:#fffdf7;border:2px solid #82705f;border-radius:.85rem;padding:.5rem .8rem;min-height:44px}button{font-weight:750;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.46;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #136a91;outline-offset:2px}.primary{color:white;background:#285f52;border-color:#1e5145;font-size:clamp(1.05rem,2.8vw,1.6rem)}.sheet{background:#fffdf7;border:2px solid #d8bda2;border-radius:1.25rem;padding:clamp(.65rem,2vw,1.2rem);margin:.55rem 0}.home{text-align:center;margin:1rem auto;max-width:30rem}.home button{display:block;margin:.7rem auto}.home .primary{width:min(100%,22rem)}.art{width:clamp(65px,16vw,144px);height:clamp(50px,12vw,125px);display:block;margin:auto}.icon{width:1.15em;height:1.15em;vertical-align:middle}.tray-icon{width:clamp(1.4rem,5vw,2.7rem);height:clamp(1.4rem,5vw,2.7rem)}.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.45rem 0}.bin{min-width:0;background:#fff7e5;border:2px solid #cfb59a;border-radius:1rem;padding:.55rem}.bin h3{margin:0}.type{display:flex;gap:.35rem;margin:.25rem 0;flex-wrap:wrap}.type button{min-width:45px;padding:.15rem .45rem}.qty{justify-content:space-between;margin:.35rem 0}.fruit-line{display:flex;flex-wrap:wrap;min-height:1.6rem;align-items:center;gap:.14rem}.fig-slot{display:inline-grid;place-items:center;min-width:1.35em;min-height:1.35em}.empty{border:1px dashed #8d7661;border-radius:30%;opacity:.75}.bin button[aria-pressed=true],button.pick[aria-pressed=true]{background:#d4efdc;border-color:#246454;outline:2px solid #246454}.tray{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.tray .math{font-size:clamp(1.18rem,4vw,1.9rem);font-weight:800}.instruction{min-height:1.4em}.sub{font-size:.88rem;color:#614f43}.switch{background:#def0f9;border-color:#496878;color:#213740}.badge{display:inline-block;padding:.12rem .45rem;background:#f0e7d9;border-radius:2rem;font-size:.83rem}.actions button{flex:1 1 auto}dialog{width:min(95vw,30rem);max-height:90dvh;overflow:auto;background:#fffdf7;color:inherit;border:2px solid #785f4b;border-radius:1.15rem}dialog::backdrop{background:#30282366}label{display:block;margin:.5rem 0}label select{width:100%;margin-top:.2rem}@media(max-height:460px) and (orientation:landscape){.sheet{padding:.45rem .65rem;margin:.25rem 0}.bins{margin:.25rem 0}h1{font-size:1.35rem}.tray-icon{width:1.5rem;height:1.5rem}}
+ 
+.turn-wrap{padding:.25rem 0 .1rem}.turn-row{display:flex;gap:.45rem;align-items:center;list-style:none;margin:.3rem 0;padding:.15rem;overflow-x:auto}.turn-row li{flex:none;display:inline-flex;align-items:center;gap:.25rem;background:#fffdf4;border:1px solid #bcae9c;padding:.22rem .45rem;border-radius:1rem}.turn-row li[aria-current=true]{outline:2px solid #285f52;background:#dcefe6}.turn-face{width:1.65rem;height:1.65rem;object-fit:cover;border-radius:50%;display:inline-grid;place-items:center;background:#f1e8d3;vertical-align:middle}.turn-now{display:flex;gap:.4rem .9rem;flex-wrap:wrap}.turn-role{display:inline-flex;gap:.25rem;align-items:center}.turn-role strong{overflow-wrap:anywhere}.role-name{overflow-wrap:anywhere;max-width:13em}.turn-over{margin-top:.5rem}.roster-note{margin-block:.3rem}.step-picture{font-size:1.2rem}.fixed-small{font-size:.9rem}.actor-tag{font-size:.9rem}.nextround{display:flex;gap:.5rem;flex-wrap:wrap}.nextround button{flex:1 1 auto}[aria-current=true].type-button{border:3px solid #285f52;background:#dcefe6}
+ /* Roster CSS is inserted into the next style element at build time. */
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="strawberry" viewBox="0 0 64 64"><path d="M32 59C1 42 1 13 19 12c7-1 10 4 13 4 5 0 9-5 16-4 18 2 15 32-16 47Z" fill="#e45657" stroke="#882f43" stroke-width="2"/><path d="M25 16 16 7l12 3 4-8 5 9 12-4-9 10-8-3Z" fill="#4d8051"/><path d="m19 26 2 4m11-5 1 4m12-3-1 4M25 39l2 4m11-4-2 4" fill="none" stroke="#fff0a7" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -11,9 +14,102 @@
 </defs></svg>
 <header><h1>くれーぷやさん</h1><button id="settings" type="button">設定</button></header>
 <main id="home" class="sheet home"><svg class="art" aria-hidden="true"><use href="#folded"/></svg><h2>きいて、かぞえて、つつもう</h2><button id="start" class="primary" type="button">はじめる</button><button id="sample" type="button">サンプル</button></main>
-<main id="play" hidden><section class="sheet" aria-labelledby="prompt"><p class="badge" id="role"></p><h2 id="prompt"></h2><p id="note" class="instruction" role="status" aria-live="polite"></p><div id="content"></div><div class="actions" id="actions"></div><p id="switch-note" class="sub" hidden></p></section></main>
-<dialog id="modal"><header><h2 id="dialog-title">設定</h2><button id="close" type="button">とじる</button></header><section id="prefs"><h3>個別設定</h3><label>活動<select id="level"><option value="1">１段階　絵でかぞえる（5こまで）</option><option value="2" selected>２段階　数でかぞえる（10こまで）</option><option value="3">３段階　式であらわす（15こまで）</option></select></label><label>操作<select id="input"><option value="touch">タッチ・マウス</option><option value="switch">先生がえらぶ → 本人がスイッチ</option></select></label><label>スイッチ<select id="side"><option value="left">左クリック（標準）</option><option value="right">右クリック</option></select></label><p class="sub">段階の変更は次の注文から。操作方法はすぐ変わります。名前・写真・記録は保存しません。</p></section><section id="change" hidden></section></dialog>
-<script id="math-core">
+<main id="play" hidden><section class="turn-wrap" aria-label="じゅんばん"><p id="round-status" class="sub"></p><ol id="turn-list" class="turn-row"></ol><div id="turn-roles" class="turn-now"></div></section><section class="sheet" aria-labelledby="prompt"><p class="badge" id="role"></p><h2 id="prompt"></h2><p id="note" class="instruction" role="status" aria-live="polite"></p><div id="content"></div><div class="actions" id="actions"></div><p id="switch-note" class="sub" hidden></p></section></main>
+<dialog id="modal"><header><h2 id="dialog-title">設定</h2><button id="close" type="button">とじる</button></header><section id="prefs"><h3>個別設定</h3><p id="roster-note" class="roster-note sub">名前と写真は必要なときだけ。入力はこのページを閉じるまでです。</p><div id="roster"></div><div id="during" hidden><p>ラウンドの途中では、じゅんばん・操作方法・人数は変えません。</p><button id="leave" type="button">ラウンドを終えて スタートに戻る</button></div></section><section id="change" hidden></section></dialog>
+<style id="roster-style">
+.cr-roster-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;margin-bottom:.75rem}.cr-roster-row{min-width:0;border:1px solid #bba49c;border-radius:1rem;padding:.75rem;display:grid;gap:.4rem;background:#fffdf7}.cr-roster-row label{display:grid;gap:.15rem}.cr-roster-row :is(input,select,button){font:inherit;min-width:0;max-width:100%;min-height:44px}.cr-roster-row input[type=file]{padding:.25rem 0}.cr-roster-avatar{width:88px;height:88px;border:1px solid #bbab91;border-radius:1rem;background:#fff3d7;display:grid;place-items:center;font-size:3rem;overflow:hidden}.cr-roster-avatar img{width:100%;height:100%;object-fit:cover}.cr-roster button{min-height:44px}.cr-roster :focus-visible{outline:3px solid #1a5b79;outline-offset:2px}
+
+</style><script id="roster-module">
+(()=>{"use strict";
+const caps={1:5,2:10,3:15};
+const animals=["🐰","🐻","🐦","🐿️","🐼"];
+function element(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+function mount(root,{onChange=()=>{}}={}){
+ let rows=[],serial=0;const urls=new Set();
+ const list=element("div");list.className="cr-roster-list";
+ const info=element("p","名前と写真はこの画面を開いている間だけ使います。保存や送信はしません。");
+ const status=element("p");status.setAttribute("role","status");
+ const add=element("button","＋ 参加者を追加"),clear=element("button","参加者・写真を初期状態に戻す");
+ add.type=clear.type="button";root.classList.add("cr-roster");root.replaceChildren(info,list,add,clear,status);
+ function getRows(){return rows.map(({ticket,...r})=>({...r}))}
+ function update(){onChange(getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})))}
+ function removeURL(url){if(urls.delete(url))URL.revokeObjectURL(url)}
+ function make(stage=1){const id=++serial;return {id,name:"",animal:animals[(id-1)%animals.length],photo:"",stage,lineMax:caps[stage],totalMax:caps[stage],inputMode:"direct",ticket:0}}
+ function fallback(r){return (rows.indexOf(r)+1)+"ばん"}
+ function field(name,input){const label=element("label",name);label.append(input);return label}
+ function select(options){const el=element("select");for(const [v,t] of options){const x=element("option",t);x.value=v;el.append(x)}return el}
+ function limit(val,max){return Math.min(max,Math.max(2,Number.isFinite(val)?Math.trunc(val):max))}
+ function render(){
+ list.replaceChildren();add.disabled=rows.length>=12;
+ for(const r of rows){
+ const row=element("fieldset");row.className="cr-roster-row";row.append(element("legend","参加者 "+(rows.indexOf(r)+1)));
+ const visual=element("span");visual.className="cr-roster-avatar";
+ function show(){visual.replaceChildren();if(r.photo){const img=element("img");img.alt=(r.name||fallback(r))+"の写真";img.src=r.photo;visual.append(img)}else{visual.textContent=r.animal;visual.setAttribute("aria-label","動物イラスト")}}
+ show();
+ const name=element("input");name.type="text";name.maxLength=24;name.autocomplete="off";name.placeholder=fallback(r);name.value=r.name;name.addEventListener("input",()=>{r.name=name.value;show();update()});
+ const stage=select([[1,"1段階"],[2,"2段階"],[3,"3段階"]]);stage.value=r.stage;
+ const orderMax=element("input"),totalMax=element("input");
+ for(const el of [orderMax,totalMax]){el.type="number";el.min=2;el.step=1}
+ function sync(){totalMax.max=caps[r.stage];totalMax.value=r.totalMax;orderMax.max=r.totalMax;orderMax.value=r.lineMax}
+ sync();
+ stage.addEventListener("change",()=>{r.stage=Number(stage.value);r.totalMax=limit(r.totalMax,caps[r.stage]);r.lineMax=limit(r.lineMax,r.totalMax);sync();update()});
+ totalMax.addEventListener("change",()=>{r.totalMax=limit(totalMax.valueAsNumber,caps[r.stage]);r.lineMax=limit(r.lineMax,r.totalMax);sync();update()});
+ orderMax.addEventListener("change",()=>{r.lineMax=limit(orderMax.valueAsNumber,r.totalMax);sync();update()});
+ const operation=select([["direct","タッチ・マウス"],["left","スイッチ（左クリック）"],["right","スイッチ（右クリック）"]]);operation.value=r.inputMode;operation.addEventListener("change",()=>{r.inputMode=operation.value;update()});
+ const file=element("input");file.type="file";file.accept="image/png,image/jpeg,image/webp,image/gif";
+ file.addEventListener("change",async()=>{const f=file.files?.[0];file.value="";if(!f)return;const token=++r.ticket;if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)||f.size>10*1024**2){status.textContent="10 MB以下の PNG・JPEG・WebP・GIFを選んでください。";return}
+ const url=URL.createObjectURL(f);urls.add(url);const image=new Image();image.src=url;
+ try{await image.decode();if(!rows.includes(r)||r.ticket!==token){removeURL(url);return}removeURL(r.photo);r.photo=url;show();removePhoto.disabled=false;update();status.textContent=(r.name||fallback(r))+"の写真を選びました。";}catch{removeURL(url);if(rows.includes(r)&&r.ticket===token)status.textContent="画像を開けませんでした。";}
+ });
+ const removePhoto=element("button","写真を外す");removePhoto.type="button";removePhoto.disabled=!r.photo;removePhoto.onclick=()=>{r.ticket++;removeURL(r.photo);r.photo="";removePhoto.disabled=true;show();update()};
+ const remove=element("button","参加者を外す");remove.type="button";remove.onclick=()=>{r.ticket++;removeURL(r.photo);rows=rows.filter(item=>item!==r);render();update();add.focus()};
+ row.append(visual,field("表示名（省略可）",name),field("段階",stage),field("一種類の上限",orderMax),field("一回の合計上限",totalMax),field("操作方法",operation),field("写真を選ぶ（省略可）",file),removePhoto,remove);list.append(row);
+ }}
+ function reset(){for(const url of urls)removeURL(url);serial=0;rows=[make(1),make(2),make(3)];render();update()}
+ add.onclick=()=>{if(rows.length>=12)return;rows.push(make());render();update();list.lastElementChild?.querySelector("input")?.focus()};
+ clear.onclick=()=>{if(!window.confirm("入力した名前・写真と個別設定を消して、見本に戻しますか？"))return;reset();status.textContent="入力した名前・写真を消しました。"};
+ reset();
+ return {getRows:()=>getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})),reset,destroy(){for(const url of urls)removeURL(url);rows=[];root.replaceChildren()}};
+}
+window.CrepeRoster=Object.freeze({mount,caps:Object.freeze(caps)});
+})();
+
+</script><script id="round-module">
+(function(root,make){const api=make();if(typeof module==='object'&&module.exports)module.exports=api;else root.CrepeRounds=api;})(typeof globalThis==='object'?globalThis:this,function(){
+'use strict';
+function create(rows,rng=Math.random){
+ if(!Array.isArray(rows)||!rows.length)throw new TypeError('参加者を 1人以上 えらんでください。');
+ const ids=rows.map(r=>r?.id);
+ if(ids.some(x=>!(typeof x==='string'&&x.trim())&&!Number.isSafeInteger(x))||new Set(ids).size!==ids.length)throw new TypeError('参加者の番号が重複、または未設定です。');
+ for(let i=ids.length-1;i>0;i--){const v=rng();if(!Number.isFinite(v)||v<0||v>=1)throw new RangeError('Random value must be in [0,1).');const j=Math.floor(v*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+ const turns=Object.freeze(ids.map((ordererId,index)=>Object.freeze({ordererId,makerId:ids[(index+1)%ids.length],index})));
+ return Object.freeze({ids:Object.freeze(ids),turns});
+}
+function roleAt(round,index){return Number.isInteger(index)&&index>=0?round?.turns?.[index]??null:null;}
+const integer=(v)=>typeof v==='number'?v:typeof v==='string'&&/^\d+$/.test(v.trim())?Number(v):NaN;
+const maxStage=level=>({1:5,2:10,3:15})[integer(typeof level==='object'&&level?level.level:level)]??10;
+function limit(v,fallback,min){const n=integer(v);return Number.isSafeInteger(n)?Math.min(fallback,Math.max(min,n)):fallback;}
+function limits(orderer,maker,level){
+ const ceiling=maxStage(level);
+ const totalCap=Math.min(limit(orderer?.totalCap,ceiling,2),limit(maker?.totalCap,ceiling,2));
+ const ingredientCap=Math.min(limit(orderer?.ingredientCap,totalCap-1,1),limit(maker?.ingredientCap,totalCap-1,1));
+ return {totalCap,ingredientCap};
+}
+function validOrder(lines,orderer,maker,level){
+ const caps=limits(orderer,maker,level),bad=(message)=>({ok:false,message,total:0,...caps});
+ if(!Array.isArray(lines)||lines.length!==2)return bad('ちがう具を 2種類 えらんでください。');
+ const ids=lines.map(x=>typeof x?.id==='string'?x.id.trim():'');
+ if(!ids[0]||!ids[1]||ids[0]===ids[1])return bad('ちがう具を 2種類 えらんでください。');
+ const nums=lines.map(x=>integer(x?.count));
+ if(nums.some(n=>!Number.isSafeInteger(n)||n<1))return bad('具は それぞれ 1こ以上に してください。');
+ if(nums.some(n=>n>caps.ingredientCap))return bad('1種類につき '+caps.ingredientCap+'こまでです。');
+ const total=nums[0]+nums[1];if(total>caps.totalCap)return bad('あわせて '+caps.totalCap+'こまでです。');
+ return {ok:true,message:'',total,...caps,lines:ids.map((id,i)=>({id,count:nums[i]}))};
+}
+return Object.freeze({create,roleAt,limits,validOrder});
+});
+
+</script><script id="math-core">
 (function (root,factory) {
   const api=factory();
   if(typeof module==='object'&&module.exports) module.exports=api;
@@ -69,6 +165,50 @@ const cap=level=>C.cap(level);
 const removable=(lines,i)=>Math.max(0,Math.min(lines[i].count,total(lines)-2));
 const canTake=(lines,counts,i)=>counts[i]<lines[i].count;
 let s=null,candidate=null,last=-Infinity,trial=false,dialogType="settings";
+const R=globalThis.CrepeRounds;
+const roster=globalThis.CrepeRoster.mount($("roster"),{onChange:rows=>updateRosterNote(rows)});
+let round=null,roundRows=[],roundIndex=0,role=null;
+function updateRosterNote(rows){$("roster-note").textContent="参加者 "+rows.length+"人。名前・写真はこのページを閉じるまでです。";}
+function rowID(r){return String(r.id)}
+function peer(id){return roundRows.find(r=>r.id===id);}
+function orderer(){return peer(role.ordererId)}
+function maker(){return peer(role.makerId)}
+function activePerson(){return s.phase==="order"?orderer():maker()}
+function fromInput(r){return {...r,id:rowID(r),totalCap:r.totalMax,ingredientCap:r.lineMax,stage:+r.stage||2};}
+function limits(){
+ return R.limits(orderer(),maker(),Math.min(orderer().stage,maker().stage));
+}
+function showFace(r){
+  const url=typeof r.photo==="string"&&r.photo.startsWith("blob:")?r.photo:null;
+  if(url){const img=document.createElement("img");img.src=url;img.alt="";img.className="turn-face";return img}
+  const mark=document.createElement("span");mark.className="turn-face";mark.setAttribute("aria-hidden","true");mark.textContent=r.animal||"●";return mark;
+}
+function renderTurns(){
+ const list=$("turn-list"),roles=$("turn-roles");list.replaceChildren();roles.replaceChildren();
+ $("round-status").textContent=(trial?"サンプル　":"")+(s.phase==="roundEnd"?"ひとまわり しました":"じゅんばん　"+(roundIndex+1)+" / "+round.turns.length);
+ round.ids.forEach((id,i)=>{
+   const r=peer(id), li=document.createElement("li"), name=document.createElement("span");
+   name.className="role-name";name.textContent=(i+1)+". "+r.name;
+   if(s.phase!=="roundEnd"&&id===activePerson().id)li.setAttribute("aria-current","true");
+   li.append(showFace(r),name);list.append(li);
+ });
+ if(s.phase==="roundEnd")return;
+ for(const [label,r] of [["ちゅうもんする人",orderer()],["つくる人",maker()]]){
+   const wrap=document.createElement("span"),who=document.createElement("strong");
+   wrap.className="turn-role";who.textContent=r.name;wrap.append(label+"：",showFace(r),who);roles.append(wrap);
+ }
+ const current=list.querySelector("[aria-current]");
+ if(current)list.scrollLeft=Math.max(0,current.offsetLeft-list.firstElementChild.offsetLeft-list.clientWidth/2+current.clientWidth/2);
+}
+function leaveRound(){s=null;round=null;role=null;roundRows=[];roundIndex=0;$("play").hidden=true;$("home").hidden=false;}
+function newTurn(){
+ role=R.roleAt(round,roundIndex);
+ if(!role){s.phase="roundEnd";render();return}
+ const l=limits();
+ const preset=trial&&l.ingredientCap>=2&&l.totalCap>=3;
+ s={phase:trial?"take":"order",lv:maker().stage,request:[{id:"strawberry",count:preset?2:1},{id:"banana",count:1}],stock:[0,0],delta:null,answer:false};
+ render();
+}
 function syncArt(){
  if(!window.crepeArt)return;
  for(const svg of document.querySelectorAll("svg:has(use)")){
@@ -83,13 +223,14 @@ window.addEventListener("crepeartready",syncArt);
 function icon(id,big=false){return '<svg class="icon'+(big?' tray-icon':'')+'" aria-hidden="true"><use href="#'+id+'"/></svg>'}
 function dots(id,n,m=n){return '<div class="fruit-line" aria-label="'+fruits[id]+' '+n+'こ">'+Array.from({length:m},(_,i)=>'<span class="fig-slot'+(i<n?'':' empty')+'">'+(i<n?icon(id):'')+'</span>').join("")+'</div>'}
 function button(text,fn,cls="",label=""){const e=document.createElement("button");e.type="button";e.className=cls;e.innerHTML=text;if(label)e.setAttribute("aria-label",label);e.addEventListener("click",fn);return e}
-function chosen(){return !trial&&$("input").value==="switch"}
+function chosen(){return s&&s.phase!=="roundEnd"&&["left","right"].includes(activePerson().inputMode)}
 function total(ary){return ary.reduce((n,r)=>n+r.count,0)}
 function announce(t){$("note").textContent=t}
 function create(isSample=false){
- trial=isSample;const lv=trial?2:+$("level").value;
- s={phase:trial?"take":"order",lv,request:[{id:"strawberry",count:trial?2:1},{id:"banana",count:1}],stock:[0,0],delta:null,answer:false};
- $("home").hidden=true;$("play").hidden=false;render();
+ trial=isSample;
+ roundRows=(trial?[{id:"sample-a",name:"サンプル A",photo:"",stage:2,lineMax:5,totalMax:10,inputMode:"direct"},{id:"sample-b",name:"サンプル B",photo:"",stage:2,lineMax:5,totalMax:10,inputMode:"direct"}]:roster.getRows()).map((r,i)=>fromInput({...r,name:String(r.name??"").trim()||(i+1)+"ばん"}));
+ if(!roundRows.length){setDialog("settings");return}
+ round=R.create(roundRows);roundIndex=0;$("home").hidden=true;$("play").hidden=false;newTurn();
 }
 function run(fn){
  if(performance.now()-last<240)return;
@@ -113,7 +254,8 @@ function boxes(items){
 }
 function bin(id){const a=document.createElement("section");a.className="bin";a.innerHTML="<h3>"+icon(id)+" "+fruits[id]+"</h3>";return a}
 function renderOrder(){
- status("おきゃくさん","2つの くだものを えらぼう",s.lv===1?"それぞれ いくつ ほしいかな？":"あわせて 2〜"+cap(s.lv)+"こ。");
+ const l=limits(),pictorial=orderer().stage===1;
+ status("おきゃくさん","2つの くだものを えらぼう",pictorial?"それぞれ いくつ ほしいかな？":"2人の設定に合わせ、1種類 "+l.ingredientCap+"こ・ぜんぶ "+l.totalCap+"こまで。");
  boxes(s.request.map((row,i)=>{
    const e=bin(row.id), types=document.createElement("div");types.className="type";
    for(const [id,name] of Object.entries(fruits)){
@@ -122,12 +264,12 @@ function renderOrder(){
    }
    e.append(types);
    const q=document.createElement("div");q.className="qty";
-   target(q,"へらす",()=>{row.count--;render()},{label:fruits[row.id]+"の注文をへらす",disabled:row.count<=1});
-   if(s.lv>1)q.insertAdjacentHTML("beforeend","<strong>"+row.count+"こ</strong>");
-   target(q,"ふやす",()=>{row.count++;render()},{label:fruits[row.id]+"の注文をふやす",disabled:total(s.request)>=cap(s.lv)});
+   target(q,pictorial?"<span class=step-picture>➖</span>":"へらす",()=>{row.count--;render()},{label:fruits[row.id]+"の注文をへらす",disabled:row.count<=1});
+   if(!pictorial)q.insertAdjacentHTML("beforeend","<strong>"+row.count+"こ</strong>");
+   target(q,pictorial?"<span class=step-picture>➕</span>":"ふやす",()=>{row.count++;render()},{label:fruits[row.id]+"の注文をふやす",disabled:total(s.request)>=l.totalCap||row.count>=l.ingredientCap});
    e.append(q);e.insertAdjacentHTML("beforeend",dots(row.id,row.count));return e;
  }));
- target($("actions"),"ちゅうもん する",()=>{const order=C.order(s.request,s.lv);if(!order.ok){announce(order.message);return;}s.request=order.lines;setPhase("take");},{cls:"primary"});
+ target($("actions"),"ちゅうもん する",()=>{const order=R.validOrder(s.request,orderer(),maker(),Math.min(orderer().stage,maker().stage));if(!order.ok){announce(order.message);return;}setPhase("take");},{cls:"primary"});
 }
 function renderTake(){
  status("おみせの ひと","ちゅうもんの 数だけ とろう","同じくだものを ひとつずつ とります。");
@@ -193,28 +335,33 @@ function renderRemove(){
  const e=target($("actions"),icon(id)+" 1こ もどす",()=>{if(d.left>0&&s.stock[d.i]>0){s.stock[d.i]--;d.left--;if(d.left===0)setPhase("result");else render()}},{cls:"primary",label:fruits[id]+"を 1こ もどす"});
 }
 function render(){
+ renderTurns();
  const focused=document.activeElement?.getAttribute("aria-label");
  $("actions").replaceChildren();$("content").replaceChildren();candidate=null;
  const f={order:renderOrder,take:renderTake,combine:renderCombine,combined:renderResult,remove:renderRemove,result:renderResult}[s.phase];
- if(f)f();else if(s.phase==="folded"){
+ if(f)f();else if(s.phase==="roundEnd"){
+  status("ラウンド おしまい","ひとまわり しました","また あそぶときは、じゅんばんを えらびなおします。");
+  $("actions").append(button("じゅんばんを まぜて はじめる",()=>create(trial),"primary"),button("スタートにもどる",leaveRound));
+ }else if(s.phase==="folded"){
   status("おみせの ひと","おきゃくさんに わたそう","クレープが できました。");tray(true);
   target($("actions"),"どうぞ",()=>setPhase("delivered"),{cls:"primary"});
  } else {
   status("おきゃくさん","ありがとう！","つぎの おきゃくさんを よぼう。");tray(true);
-  target($("actions"),"つぎのおきゃくさん",()=>create(trial),{cls:"primary"});
+  target($("actions"),roundIndex+1===round.turns.length?"ラウンド おしまい":"つぎのおきゃくさん",()=>{roundIndex++;newTurn();},{cls:"primary"});
  }
  $("switch-note").hidden=!chosen();
  if(chosen()){
-   const pad=button("スイッチで きめる",()=>{if($("side").value==="left")commit()},"switch");pad.id="switch-pad";pad.disabled=true;
-   pad.oncontextmenu=e=>{e.preventDefault();if($("side").value==="right")commit()};
+   const pad=button("スイッチで きめる",()=>{if(activePerson().inputMode==="left")commit()},"switch");pad.id="switch-pad";pad.disabled=true;
+   pad.oncontextmenu=e=>{e.preventDefault();if(activePerson().inputMode==="right")commit()};
    $("actions").append(pad);
-   $("switch-note").textContent="先生が候補を選び、本人がスイッチ枠を"+($("side").value==="right"?"右クリック":"左クリック")+"。Space・Enter でも決められます。";
+   $("switch-note").textContent="先生が候補を選び、本人がスイッチ枠を"+(activePerson().inputMode==="right"?"右クリック":"左クリック")+"。Space・Enter でも決められます。";
  }
  syncArt();
  if(focused){const same=Array.from($("play").querySelectorAll("button")).find(b=>b.getAttribute("aria-label")===focused&&!b.disabled);if(same)same.focus({preventScroll:true})}
 }
 function commit(){if(!chosen()||!candidate||$("modal").open)return;run(candidate);}
-function setDialog(type){dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("modal").showModal();}
+function setDialog(type){dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
+$("leave").onclick=()=>{if(!confirm("今のラウンドを終えて、スタートに戻りますか？"))return;leaveRound();$("modal").close();};
 $("settings").onclick=()=>setDialog("settings");$("close").onclick=()=>$("modal").close();
 $("modal").onclose=()=>{if(s&&dialogType==="settings")render()};
 let bd=false;
