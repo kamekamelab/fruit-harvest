@@ -494,11 +494,11 @@ function math(){
 }
 const writingByCustomer=new WeakMap();
 function writingEntry(){
- if(s.lv!==3)return;
+ if(s.lv!==2&&s.lv!==3)return;
  const b=button('しきを かく',openWriting,'sub'); b.id='writing-open';b.setAttribute('aria-label','しきを かく');$('actions').append(b);
 }
 function openWriting(){
- if(!s||s.lv!==3||$('modal').open||$('writing-dialog'))return;
+ if(!s||(s.lv!==2&&s.lv!==3)||$('modal').open||$('writing-dialog'))return;
  stopScan();const draft=writingByCustomer.get(s)||{strokes:[],marked:false};writingByCustomer.set(s,draft);
  const opener=document.activeElement,d=document.createElement('dialog');d.id='writing-dialog';d.setAttribute('aria-labelledby','writing-title');
  d.style.cssText='width:min(92vw,850px);max-width:none;max-height:94dvh;padding:clamp(8px,2vw,18px);overflow:auto;border:2px solid #41545e;border-radius:14px;color:#192c36;background:#faf9f4';
