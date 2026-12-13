@@ -3,7 +3,15 @@
 *{box-sizing:border-box}[hidden]{display:none!important}:root{font:100%/1.35 system-ui,sans-serif;background:#fff8ea;color:#332e28}body{max-width:66rem;margin:auto;padding:clamp(.55rem,2vw,1.4rem)}header,footer,.actions,.qty{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:.2rem 0}h1{font-size:clamp(1.3rem,4vw,2.3rem)}h2{font-size:clamp(1.15rem,3vw,1.65rem)}button,select,input{font:inherit;color:inherit;background:#fffdf7;border:2px solid #82705f;border-radius:.85rem;padding:.5rem .8rem;min-height:44px}button{font-weight:750;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.46;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #136a91;outline-offset:2px}.primary{color:white;background:#285f52;border-color:#1e5145;font-size:clamp(1.05rem,2.8vw,1.6rem)}.sheet{background:#fffdf7;border:2px solid #d8bda2;border-radius:1.25rem;padding:clamp(.65rem,2vw,1.2rem);margin:.55rem 0}.home{text-align:center;margin:1rem auto;max-width:30rem}.home button{display:block;margin:.7rem auto}.home .primary{width:min(100%,22rem)}.art{width:clamp(65px,16vw,144px);height:clamp(50px,12vw,125px);display:block;margin:auto}.icon{width:1.15em;height:1.15em;vertical-align:middle}.tray-icon{width:clamp(1.4rem,5vw,2.7rem);height:clamp(1.4rem,5vw,2.7rem)}.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.45rem 0}.bin{min-width:0;background:#fff7e5;border:2px solid #cfb59a;border-radius:1rem;padding:.55rem}.bin h3{margin:0}.type{display:flex;gap:.35rem;margin:.25rem 0;flex-wrap:wrap}.type button{min-width:45px;padding:.15rem .45rem}.qty{justify-content:space-between;margin:.35rem 0}.fruit-line{display:flex;flex-wrap:wrap;min-height:1.6rem;align-items:center;gap:.14rem}.fig-slot{display:inline-grid;place-items:center;min-width:1.35em;min-height:1.35em}.empty{border:1px dashed #8d7661;border-radius:30%;opacity:.75}.bin button[aria-pressed=true],button.pick[aria-pressed=true]{background:#d4efdc;border-color:#246454;outline:2px solid #246454}.tray{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.tray .math{font-size:clamp(1.18rem,4vw,1.9rem);font-weight:800}.instruction{min-height:1.4em}.sub{font-size:.88rem;color:#614f43}.switch{background:#def0f9;border-color:#496878;color:#213740}.badge{display:inline-block;padding:.12rem .45rem;background:#f0e7d9;border-radius:2rem;font-size:.83rem}.actions button{flex:1 1 auto}dialog{width:min(95vw,30rem);max-height:90dvh;overflow:auto;background:#fffdf7;color:inherit;border:2px solid #785f4b;border-radius:1.15rem}dialog::backdrop{background:#30282366}label{display:block;margin:.5rem 0}label select{width:100%;margin-top:.2rem}@media(max-height:460px) and (orientation:landscape){.sheet{padding:.45rem .65rem;margin:.25rem 0}.bins{margin:.25rem 0}h1{font-size:1.35rem}.tray-icon{width:1.5rem;height:1.5rem}}
  
 .turn-wrap{padding:.25rem 0 .1rem}.turn-row{display:flex;gap:.45rem;align-items:center;list-style:none;margin:.3rem 0;padding:.15rem;overflow-x:auto}.turn-row li{flex:none;display:inline-flex;align-items:center;gap:.25rem;background:#fffdf4;border:1px solid #bcae9c;padding:.22rem .45rem;border-radius:1rem}.turn-row li[aria-current=true]{outline:2px solid #285f52;background:#dcefe6}.turn-face{width:1.65rem;height:1.65rem;object-fit:cover;border-radius:50%;display:inline-grid;place-items:center;background:#f1e8d3;vertical-align:middle}.turn-now{display:flex;gap:.4rem .9rem;flex-wrap:wrap}.turn-role{display:inline-flex;gap:.25rem;align-items:center}.turn-role strong{overflow-wrap:anywhere}.role-name{overflow-wrap:anywhere;max-width:13em}.turn-over{margin-top:.5rem}.roster-note{margin-block:.3rem}.step-picture{font-size:1.2rem}.fixed-small{font-size:.9rem}.actor-tag{font-size:.9rem}.nextround{display:flex;gap:.5rem;flex-wrap:wrap}.nextround button{flex:1 1 auto}[aria-current=true].type-button{border:3px solid #285f52;background:#dcefe6}
- /* Roster CSS is inserted into the next style element at build time. */
+ 
+.wrap-work{--paper:#f5c7cb;--paper-edge:#89545e;max-width:40rem;margin:.4rem auto;padding:.3rem;text-align:center}.wrap-work[data-paper=green]{--paper:#cae1b6;--paper-edge:#50674a}
+.paper-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;min-width:0}.paper-target{display:grid;place-items:center;min-height:80px;border:2px dashed #89545e;background:#f5c7cb;line-height:1.2}.paper-target[data-wrap-paper=green]{background:#cae1b6;border-color:#50674a}.paper-target:before{content:"";display:block;width:38px;height:28px;transform:rotate(-8deg);background:#fff7;outline:1px solid currentColor;border-radius:.32rem}.paper-target[aria-pressed=true],.wrap-handle[aria-pressed=true]{border-style:solid;outline:3px solid #1c6652}
+.wrap-source{display:block;padding:.15rem .45rem;margin:0 auto .4rem;touch-action:none;user-select:none;position:relative;z-index:2}.wrap-work .wrap-source .art{height:clamp(44px,11vh,90px);width:clamp(70px,18vw,130px);pointer-events:none}.move-label{display:block;font-size:.86rem}
+.fold-scene{position:relative;isolation:isolate;margin:.3rem auto;width:min(100%,21rem);height:clamp(95px,27vh,170px);display:grid;place-items:center;overflow:hidden}.paper-base{position:absolute;inset:5% 13%;background:var(--paper);border:2px solid var(--paper-edge);border-radius:9% 13% 28% 12%;transform:rotate(-4deg);z-index:-1}.fold-scene .art{width:60%;height:100%;max-width:170px}.paper-overlay{position:absolute;pointer-events:none;bottom:12%;height:66%;width:41%;border:2px solid var(--paper-edge);background:repeating-linear-gradient(120deg,#fff6 0 7px,transparent 7px 14px),var(--paper)}.paper-overlay.left{left:22%;clip-path:polygon(0 0,100% 75%,56% 100%,0 82%);transform-origin:left center}.paper-overlay.right{right:17%;clip-path:polygon(100% 0,100% 84%,45% 100%,0 75%);transform-origin:right center}.paper-overlay{animation:paper-fold .28s ease-out both}.paper-overlay.settled{animation:none}@keyframes paper-fold{from{transform:scaleX(.13);opacity:.5}to{transform:scaleX(1);opacity:1}}
+.wrap-handle{touch-action:none;user-select:none;min-width:min(100%,13rem)}.crease{display:inline-block;color:#224d45;font-size:1.2rem;margin-inline:.32rem}
+@media(prefers-reduced-motion:reduce){.paper-overlay{animation:none}}
+@media(max-height:480px) and (orientation:landscape){.wrap-work{margin:.1rem auto}.fold-scene{height:clamp(78px,21vh,110px)}.paper-target{min-height:65px}.wrap-source{margin-bottom:.2rem}}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="strawberry" viewBox="0 0 64 64"><path d="M32 59C1 42 1 13 19 12c7-1 10 4 13 4 5 0 9-5 16-4 18 2 15 32-16 47Z" fill="#e45657" stroke="#882f43" stroke-width="2"/><path d="M25 16 16 7l12 3 4-8 5 9 12-4-9 10-8-3Z" fill="#4d8051"/><path d="m19 26 2 4m11-5 1 4m12-3-1 4M25 39l2 4m11-4-2 4" fill="none" stroke="#fff0a7" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -19,7 +27,47 @@
 <style id="roster-style">
 .cr-roster-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;margin-bottom:.75rem}.cr-roster-row{min-width:0;border:1px solid #bba49c;border-radius:1rem;padding:.75rem;display:grid;gap:.4rem;background:#fffdf7}.cr-roster-row label{display:grid;gap:.15rem}.cr-roster-row :is(input,select,button){font:inherit;min-width:0;max-width:100%;min-height:44px}.cr-roster-row input[type=file]{padding:.25rem 0}.cr-roster-avatar{width:88px;height:88px;border:1px solid #bbab91;border-radius:1rem;background:#fff3d7;display:grid;place-items:center;font-size:3rem;overflow:hidden}.cr-roster-avatar img{width:100%;height:100%;object-fit:cover}.cr-roster button{min-height:44px}.cr-roster :focus-visible{outline:3px solid #1a5b79;outline-offset:2px}
 
-</style><script id="roster-module">
+</style><script>((root,factory)=>{const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.ClassroomRosterAdapter=api})(globalThis,()=>{
+"use strict";
+const avatars={rabbit:"🐰",cat:"🐱",bear:"🐻",bird:"🐦"}, intervals=[1500,2200,3000,4500];
+function clean(list){
+ if(!Array.isArray(list)||list.length<1||list.length>12)throw Error("参加者は1〜12人です。");
+ return list.map((p,i)=>{
+  if(!p||typeof p.nickname!=="string"||p.nickname.length>24||/[\u0000-\u001f\u007f]/.test(p.nickname)||!Object.hasOwn(avatars,p.avatar)||!["touch","switch"].includes(p.input))throw Error("呼び名・動物・操作方法を確認してください。");
+  return {nickname:p.nickname.trim()||((i+1)+"ばん"),avatar:p.avatar,input:p.input,button:p.button==="right"?"right":"left",assist:p.assist==="scan"?"scan":"teacher",interval:intervals.includes(p.interval)?p.interval:2200};
+ });
+}
+function parse(text){
+ if(typeof text!=="string"||new TextEncoder().encode(text).length>65536)throw Error("64KB以下のJSONを選んでください。");
+ let raw;try{raw=JSON.parse(text)}catch{throw Error("JSONを読み取れませんでした。")}
+ if(raw?.type!=="classroom-roster"||raw.version!==1)throw Error("共通の参加者設定ファイルを選んでください。");
+ return clean(raw.participants);
+}
+function encode(list){return JSON.stringify({type:"classroom-roster",version:1,participants:clean(list)},null,2)}
+const noScan=list=>list.some(p=>p.input==="switch"&&p.assist==="scan");
+function fruitIn(list,{chooseButton}={}){
+ const a=clean(list), sides=[...new Set(a.filter(p=>p.input==="switch").map(p=>p.button))];
+ if(sides.length>1&&!sides.includes(chooseButton))return {needsButtonChoice:true,choices:sides};
+ return {participants:a.map(p=>({name:p.nickname,photo:null,inputMode:p.input==="switch"?"switch":"direct",harvestMode:"touch"})),switchButton:chooseButton&&sides.includes(chooseButton)?chooseButton:sides[0],warnings:[...((sides.length>1)?["この教材ではスイッチの左右は全員共通です。"]:[]),"この教材では動物イラストを選べません。",...(noScan(a)?["この教材では走査を引き継げません。"]:[])]};
+}
+function crepeIn(list){
+ const a=clean(list);
+ return {participants:a.map((p,i)=>({id:i+1,name:p.nickname,animal:avatars[p.avatar],photo:"",stage:1,lineMax:5,totalMax:5,inputMode:p.input==="switch"?p.button:"direct"})),warnings:[...(noScan(a)?["この教材では走査を引き継げません。"]:[]),"段階・個数は引き継がず、初期設定から始めます。"]};
+}
+const buttonSide=v=>v==="right"?"right":"left";
+function narrowed(names){return names.map((v,i)=>{const n=typeof v==="string"?v.trim():"";if(!n)return (i+1)+"ばん";if(n.length>24)throw Error("呼び名は24文字以内です。設定で短い呼び名に直してください。");return n})}
+function fruitOut(list,switchButton){
+ const names=narrowed(list.map(p=>p.name));
+ return encode(list.map((p,i)=>({nickname:names[i],avatar:"rabbit",input:p.inputMode==="switch"?"switch":"touch",button:buttonSide(switchButton)})));
+}
+function crepeOut(list){
+ const names=narrowed(list.map(p=>p.name));
+ const lookup={"🐰":"rabbit","🐇":"rabbit","🐱":"cat","🐈":"cat","🐻":"bear","🐦":"bird","🐤":"bird"};
+ return encode(list.map((p,i)=>({nickname:names[i],avatar:lookup[p.animal]||"rabbit",input:["left","right"].includes(p.inputMode)?"switch":"touch",button:buttonSide(p.inputMode)})));
+}
+return Object.freeze({clean,parse,encode,fruitIn,fruitOut,crepeIn,crepeOut});
+});
+</script><script id="roster-module">
 (()=>{"use strict";
 const caps={1:5,2:10,3:15};
 const animals=["🐰","🐻","🐦","🐿️","🐼"];
@@ -34,7 +82,7 @@ function mount(root,{onChange=()=>{}}={}){
  function getRows(){return rows.map(({ticket,...r})=>({...r}))}
  function update(){onChange(getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})))}
  function removeURL(url){if(urls.delete(url))URL.revokeObjectURL(url)}
- function make(stage=1){const id=++serial;return {id,name:"",animal:animals[(id-1)%animals.length],photo:"",stage,lineMax:caps[stage],totalMax:caps[stage],inputMode:"direct",ticket:0}}
+ function make(stage=1){const id=++serial;return {id,name:"",animal:animals[(id-1)%animals.length],photo:"",stage,lineMax:caps[stage],totalMax:caps[stage],inputMode:"direct",assist:"teacher",interval:2200,ticket:0}}
  function fallback(r){return (rows.indexOf(r)+1)+"ばん"}
  function field(name,input){const label=element("label",name);label.append(input);return label}
  function select(options){const el=element("select");for(const [v,t] of options){const x=element("option",t);x.value=v;el.append(x)}return el}
@@ -63,13 +111,21 @@ function mount(root,{onChange=()=>{}}={}){
  });
  const removePhoto=element("button","写真を外す");removePhoto.type="button";removePhoto.disabled=!r.photo;removePhoto.onclick=()=>{r.ticket++;removeURL(r.photo);r.photo="";removePhoto.disabled=true;show();update()};
  const remove=element("button","参加者を外す");remove.type="button";remove.onclick=()=>{r.ticket++;removeURL(r.photo);rows=rows.filter(item=>item!==r);render();update();add.focus()};
- row.append(visual,field("表示名（省略可）",name),field("段階",stage),field("一種類の上限",orderMax),field("一回の合計上限",totalMax),field("操作方法",operation),field("写真を選ぶ（省略可）",file),removePhoto,remove);list.append(row);
+ const assist=select([["teacher","先生が選ぶ"],["scan","順に光る"]]);assist.value=r.assist||"teacher";assist.disabled=r.inputMode==="direct";
+ const interval=select([[1500,"1.5秒"],[2200,"2.2秒"],[3000,"3秒"],[4500,"4.5秒"]]);interval.value=r.interval;interval.disabled=assist.disabled||assist.value!=="scan";
+ operation.addEventListener("change",()=>{assist.disabled=r.inputMode==="direct";interval.disabled=assist.disabled||assist.value!=="scan"});
+ assist.addEventListener("change",()=>{r.assist=assist.value;interval.disabled=assist.value!=="scan";update()});
+ interval.addEventListener("change",()=>{r.interval=Number(interval.value);update()});
+ row.append(visual,field("表示名（省略可）",name),field("段階",stage),field("一種類の上限",orderMax),field("一回の合計上限",totalMax),field("操作方法",operation),field("候補の選び方",assist),field("走査の間隔",interval),field("写真を選ぶ（省略可）",file),removePhoto,remove);list.append(row);
  }}
  function reset(){for(const url of urls)removeURL(url);serial=0;rows=[make(1),make(2),make(3)];render();update()}
  add.onclick=()=>{if(rows.length>=12)return;rows.push(make());render();update();list.lastElementChild?.querySelector("input")?.focus()};
  clear.onclick=()=>{if(!window.confirm("入力した名前・写真と個別設定を消して、見本に戻しますか？"))return;reset();status.textContent="入力した名前・写真を消しました。"};
  reset();
- return {getRows:()=>getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})),reset,destroy(){for(const url of urls)removeURL(url);rows=[];root.replaceChildren()}};
+ return {getRows:()=>getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})),reset,replaceCommon(next){
+   for(const url of urls)removeURL(url);
+   serial=0;rows=next.map(p=>({...p,id:++serial,photo:"",ticket:0}));render();update();
+ },destroy(){for(const url of urls)removeURL(url);rows=[];root.replaceChildren()}};
 }
 window.CrepeRoster=Object.freeze({mount,caps:Object.freeze(caps)});
 })();
@@ -167,6 +223,48 @@ const canTake=(lines,counts,i)=>counts[i]<lines[i].count;
 let s=null,candidate=null,last=-Infinity,trial=false,dialogType="settings";
 const R=globalThis.CrepeRounds;
 const roster=globalThis.CrepeRoster.mount($("roster"),{onChange:rows=>updateRosterNote(rows)});
+const A=globalThis.ClassroomRosterAdapter;
+const exchange=document.createElement("fieldset"), exchangeTitle=document.createElement("legend");exchangeTitle.textContent="共通の参加者設定";exchange.append(exchangeTitle);
+const exchangeText=document.createElement("p");exchangeText.textContent="呼び名・動物・操作方法だけを交換します。写真・教材内の設定・途中経過は含みません。呼び名の入ったファイルは、先生が管理してください。";exchange.append(exchangeText);
+const exchangeNote=document.createElement("p");exchangeNote.setAttribute("role","status");
+const chooser=document.createElement("input");chooser.type="file";chooser.accept=".json,application/json";chooser.hidden=true;
+const exp=button("共通名簿を書き出す",()=>{
+ if(s||!confirm("呼び名を含む共通名簿を書き出しますか？ 写真と途中経過は含みません。"))return;
+ try{
+ const data=A.crepeOut(roster.getRows().map(p=>({...p,avatar:undefined})));
+ const v=JSON.parse(data);roster.getRows().forEach((p,i)=>{v.participants[i].assist=p.assist||"teacher";v.participants[i].interval=p.interval||2200});
+ const url=URL.createObjectURL(new Blob([A.encode(v.participants)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="参加者設定.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3500);
+ exchangeNote.textContent="共通名簿を書き出しました。";
+ }catch(e){exchangeNote.textContent=e.message;}
+});
+const imp=button("共通名簿を読み込む",()=>{if(!s)chooser.click()});
+exchange.append(exp,imp,chooser,exchangeNote);$("roster").after(exchange);
+chooser.addEventListener("change",async()=>{
+ const file=chooser.files?.[0];chooser.value="";if(!file||s)return;
+ try{
+ if(file.size>65536)throw Error("64KB以下のJSONを選んでください。");
+ const shared=A.parse(await file.text());if(s||!$("modal").open||dialogType!=="settings")return;
+ const next=A.crepeIn(shared);
+ if(!confirm(shared.length+"人の共通名簿に入れ替えますか？ 現在の写真・個別設定は消えます。読み込むのは呼び名・動物・操作方法だけです。段階と個数は初期値になります。"))return;
+ roster.replaceCommon(next.participants.map((p,i)=>({...p,assist:shared[i].assist,interval:shared[i].interval})));
+ exchangeNote.textContent="共通名簿を読み込みました。段階・個数は必要に応じて設定してください。";
+ }catch(e){exchangeNote.textContent=e.message;}
+});
+let scanTimer=0;
+function stopScan(){clearInterval(scanTimer);scanTimer=0;const btn=$("scan-start");if(btn)btn.textContent="走査をはじめる";}
+function enableScan(){
+ const r=activePerson();if(r.assist!=="scan")return;
+ const ctl=button("走査をはじめる",()=>{
+  if(scanTimer){stopScan();return;}
+  const choices=[...$("play").querySelectorAll("button.pick:not(:disabled)")].filter(x=>x.getClientRects().length);
+  if(!choices.length)return;
+  let i=0;choices[0].click();
+  scanTimer=setInterval(()=>{if(!s||$("modal").open){stopScan();return;}i=(i+1)%choices.length;choices[i].click()},r.interval||2200);
+  ctl.textContent="走査をとめる";
+ });ctl.id="scan-start";$("actions").append(ctl);
+ $("switch-note").textContent="「走査をはじめる」で候補が順に光ります。選びたいところでスイッチを押します。";
+}
 let round=null,roundRows=[],roundIndex=0,role=null;
 function updateRosterNote(rows){$("roster-note").textContent="参加者 "+rows.length+"人。名前・写真はこのページを閉じるまでです。";}
 function rowID(r){return String(r.id)}
@@ -200,7 +298,7 @@ function renderTurns(){
  const current=list.querySelector("[aria-current]");
  if(current)list.scrollLeft=Math.max(0,current.offsetLeft-list.firstElementChild.offsetLeft-list.clientWidth/2+current.clientWidth/2);
 }
-function leaveRound(){s=null;round=null;role=null;roundRows=[];roundIndex=0;$("play").hidden=true;$("home").hidden=false;}
+function leaveRound(){stopScan();s=null;round=null;role=null;roundRows=[];roundIndex=0;$("play").hidden=true;$("home").hidden=false;}
 function newTurn(){
  role=R.roleAt(round,roundIndex);
  if(!role){s.phase="roundEnd";render();return}
@@ -307,7 +405,7 @@ function renderCombine(){
 }
 function renderResult(){
  status("おみせの ひと","クレープを つつもう",s.delta?"ちゅうもんの 数に へらせました。":"くだものを あわせました。");tray();math();
- target($("actions"),"つつむ",()=>setPhase("folded"),{cls:"primary"});
+ target($("actions"),"つつむ",()=>setPhase("wrapMove"),{cls:"primary"});
  if(s.phase==="combined"&&s.lv>1&&total(s.request)>2)$("actions").append(button("先生：変更注文",showOrderChange,"sub"));
 }
 function showOrderChange(){
@@ -334,16 +432,71 @@ function renderRemove(){
  status("おみせの ひと",fruits[id]+"を "+d.n+"こ へらそう","あと "+d.left+"こ もどします。");tray();
  const e=target($("actions"),icon(id)+" 1こ もどす",()=>{if(d.left>0&&s.stock[d.i]>0){s.stock[d.i]--;d.left--;if(d.left===0)setPhase("result");else render()}},{cls:"primary",label:fruits[id]+"を 1こ もどす"});
 }
+
+function wrapSvg(folded=false){return '<svg class="art" role="img" aria-label="'+(folded?"つつんだクレープ":"クレープ")+'"><use href="#'+(folded?"folded":"open")+'"/></svg>'}
+function dragHandle(el,direction,onGood,onBad){
+ let pointer=null,startX=0,startY=0,moved=false,suppress=0;
+ const MIN=8;
+ el.addEventListener("pointerdown",e=>{
+  if(chosen()||pointer!==null||!e.isPrimary||e.button!==0)return;
+  pointer=e.pointerId;startX=e.clientX;startY=e.clientY;moved=false;
+ });
+ el.addEventListener("pointermove",e=>{
+  if(pointer!==e.pointerId)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(Math.hypot(dx,dy)>=MIN&&!moved){moved=true;try{el.setPointerCapture(e.pointerId)}catch{}}
+  if(moved){el.style.transform="translate("+dx+"px,"+dy+"px)";el.style.pointerEvents="none";}
+ });
+ function clean(){pointer=null;el.style.transform="";el.style.pointerEvents="";}
+ el.addEventListener("pointerup",e=>{
+  if(pointer!==e.pointerId)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(!moved&&Math.hypot(dx,dy)<MIN){clean();return;}
+  const paper=direction==="target"?document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-wrap-paper]"):null;
+  suppress=performance.now()+600;clean();
+  const ok=direction==="target"?Boolean(paper):Math.abs(dx)>=MIN&&Math.abs(dx)>=Math.abs(dy)*.65&&(direction==="right"?dx>0:dx<0);
+  if(ok)run(()=>onGood(paper?.dataset.wrapPaper));else onBad();
+ });
+ el.addEventListener("pointercancel",e=>{if(pointer===e.pointerId){suppress=performance.now()+600;clean();}});
+ el.addEventListener("lostpointercapture",e=>{if(pointer===e.pointerId)clean();});
+ el.addEventListener("click",e=>{if(performance.now()<suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
+}
+function renderWrap(){
+ const stage={wrapMove:0,wrapLeft:1,wrapRight:2}[s.phase];
+ const work=document.createElement("div");work.className="wrap-work";work.dataset.paper=s.paper||"pink";$("content").append(work);
+ work.addEventListener("pointerdown",e=>{if(!e.isPrimary){e.preventDefault();e.stopImmediatePropagation();}},true);
+ function put(paper){s.paper=paper;setPhase("wrapLeft")}
+ if(stage===0){
+  status("おみせの ひと","かみを えらんで のせよう","かみを タッチ。または クレープを かみまで うごかそう。");
+  const handle=button(wrapSvg()+'<span class="move-label">クレープを うごかす ↓</span>',()=>{if(!chosen())announce("つつむ かみを えらんでね。")},"wrap-source","クレープを うごかす");
+  work.append(handle);
+  if(chosen())handle.hidden=true;
+  const papers=document.createElement("div");papers.className="paper-tray";work.append(papers);
+  for(const [key,label] of [["pink","ももいろの かみ"],["green","みどりの かみ"]]){
+   const btn=target(papers,label,()=>put(key),{cls:"paper-target"});btn.dataset.wrapPaper=key;
+  }
+  dragHandle(handle,"target",put,()=>announce("かみの わくまで うごかそう。"));
+  return;
+ }
+ const left=stage===1;
+ status("おみせの ひと",left?"ひだりを おろう →":"← みぎを おろう",left?"ひだりの はしを、まんなかへ。":"みぎの はしを、まんなかへ。");
+ work.innerHTML='<div class="fold-scene"><div class="paper-base"></div>'+wrapSvg()+(left?"":'<div class="paper-overlay left"></div>')+'</div>';
+ const flap=target(work,left?'<span class="crease" aria-hidden="true">→</span>ひだりを おる':'みぎを おる<span class="crease" aria-hidden="true">←</span>',()=>setPhase(left?"wrapRight":"folded"),{cls:"wrap-handle primary",label:left?"ひだりを おる":"みぎを おる"});
+ dragHandle(flap,left?"right":"left",()=>setPhase(left?"wrapRight":"folded"),()=>announce("かみの はしを まんなかへ うごかそう。"));
+}
 function render(){
- renderTurns();
+ stopScan();renderTurns();
  const focused=document.activeElement?.getAttribute("aria-label");
  $("actions").replaceChildren();$("content").replaceChildren();candidate=null;
- const f={order:renderOrder,take:renderTake,combine:renderCombine,combined:renderResult,remove:renderRemove,result:renderResult}[s.phase];
+ const f={order:renderOrder,take:renderTake,combine:renderCombine,combined:renderResult,remove:renderRemove,result:renderResult,wrapMove:renderWrap,wrapLeft:renderWrap,wrapRight:renderWrap}[s.phase];
  if(f)f();else if(s.phase==="roundEnd"){
   status("ラウンド おしまい","ひとまわり しました","また あそぶときは、じゅんばんを えらびなおします。");
   $("actions").append(button("じゅんばんを まぜて はじめる",()=>create(trial),"primary"),button("スタートにもどる",leaveRound));
  }else if(s.phase==="folded"){
-  status("おみせの ひと","おきゃくさんに わたそう","クレープが できました。");tray(true);
+  status("おみせの ひと","クレープが できた！","おきゃくさんに わたそう。");
+  const done=document.createElement("div");done.className="wrap-work";done.dataset.paper=s.paper||"pink";
+  done.innerHTML='<div class="fold-scene"><div class="paper-base"></div>'+wrapSvg(true)+'<div class="paper-overlay left settled"></div><div class="paper-overlay right"></div></div>';
+  $("content").append(done);
   target($("actions"),"どうぞ",()=>setPhase("delivered"),{cls:"primary"});
  } else {
   status("おきゃくさん","ありがとう！","つぎの おきゃくさんを よぼう。");tray(true);
@@ -355,12 +508,13 @@ function render(){
    pad.oncontextmenu=e=>{e.preventDefault();if(activePerson().inputMode==="right")commit()};
    $("actions").append(pad);
    $("switch-note").textContent="先生が候補を選び、本人がスイッチ枠を"+(activePerson().inputMode==="right"?"右クリック":"左クリック")+"。Space・Enter でも決められます。";
+   enableScan();
  }
  syncArt();
  if(focused){const same=Array.from($("play").querySelectorAll("button")).find(b=>b.getAttribute("aria-label")===focused&&!b.disabled);if(same)same.focus({preventScroll:true})}
 }
 function commit(){if(!chosen()||!candidate||$("modal").open)return;run(candidate);}
-function setDialog(type){dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
+function setDialog(type){stopScan();exchange.hidden=Boolean(s);dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
 $("leave").onclick=()=>{if(!confirm("今のラウンドを終えて、スタートに戻りますか？"))return;leaveRound();$("modal").close();};
 $("settings").onclick=()=>setDialog("settings");$("close").onclick=()=>$("modal").close();
 $("modal").onclose=()=>{if(s&&dialogType==="settings")render()};
