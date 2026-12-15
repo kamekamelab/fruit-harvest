@@ -19,6 +19,18 @@
 
 .actual-crepe[data-fold=folded] .peek span:nth-child(odd),.actual-crepe[data-fold=wrapped] .peek span:nth-child(odd){transform:translateY(-1.8cqw) rotate(-8deg)}
 </style><style>
+#modal fieldset:has(>.crepe-file-buttons){margin-block:16px}
+.crepe-file-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.cr-roster .cr-roster-row{gap:12px}
+.cr-roster>div.crepe-file-buttons{margin-block:16px}
+.cr-roster .cr-roster-row>button:last-child{margin-top:4px}
+.crepe-home-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.crepe-sound-setting{display:inline-flex;align-items:center;gap:12px;margin-block-end:16px}
+.crepe-sound-setting input{margin:0}
+#actions{gap:12px}
+#actions :is(.sub,.switch){margin-inline-start:4px}
+#change .trick-actions{gap:12px}
+</style><style>
 .fold-touch{display:grid;justify-items:center;gap:.28rem;min-width:min(100%,28rem);margin:.3rem auto;padding:.35rem .8rem .65rem;background:#fffaf1;border:2px solid #94714a;border-radius:18px;touch-action:none}
 .fold-touch.candidate{outline:4px solid #1260ac;outline-offset:3px}
 .actual-crepe{position:relative;display:grid;place-items:center;width:min(100%,29rem);height:clamp(125px,40dvh,345px);margin:.25rem auto;isolation:isolate}
@@ -81,7 +93,7 @@
 <symbol id="folded" viewBox="0 0 140 100"><ellipse cx="70" cy="58" rx="60" ry="36" fill="#fffdf6" stroke="#8b6b52" stroke-width="4"/><path d="M32 25q42-25 74 7L71 88Z" fill="#e9af67" stroke="#a66d3c" stroke-width="3"/><path d="M32 25q20 2 38 17 22-17 36-10L71 88Z" fill="#f8ca87" stroke="#a66d3c" stroke-width="3"/></symbol>
 </defs></svg>
 <header><h1>くれーぷやさん</h1><button id="settings" type="button">設定</button></header>
-<main id="home" class="sheet home"><svg class="art" aria-hidden="true"><use href="#folded"/></svg><h2>きいて、かぞえて、つつもう</h2><button id="start" class="primary" type="button">はじめる</button><button id="sample" type="button">サンプル</button></main>
+<main id="home" class="sheet home"><svg class="art" aria-hidden="true"><use href="#folded"/></svg><h2>きいて、かぞえて、つつもう</h2><div class="crepe-home-buttons"><button id="start" class="primary" type="button">はじめる</button><button id="sample" type="button">サンプル</button></div></main>
 <main id="play" hidden><section class="turn-wrap" aria-label="じゅんばん"><p id="round-status" class="sub"></p><ol id="turn-list" class="turn-row"></ol><div id="turn-roles" class="turn-now"></div></section><section class="sheet" aria-labelledby="prompt"><p class="badge" id="role"></p><h2 id="prompt"></h2><p id="note" class="instruction" role="status" aria-live="polite"></p><div id="content"></div><div class="actions" id="actions"></div><p id="switch-note" class="sub" hidden></p></section></main>
 <dialog id="modal"><header><h2 id="dialog-title">設定</h2><button id="close" type="button">とじる</button></header><section id="prefs"><h3>個別設定</h3><p id="roster-note" class="roster-note sub">名前と写真は必要なときだけ。入力はこのページを閉じるまでです。</p><div id="roster"></div><div id="during" hidden><p>ラウンドの途中では、じゅんばん・操作方法・人数は変えません。</p><button id="leave" type="button">ラウンドを終えて スタートに戻る</button></div></section><section id="change" hidden></section></dialog>
 <style>
@@ -247,10 +259,10 @@ function element(tag,text){const e=document.createElement(tag);if(text!==undefin
 function mount(root,{onChange=()=>{}}={}){
  let rows=[],serial=0;const urls=new Set();
  const list=element("div");list.className="cr-roster-list";
- const info=element("p","名前と写真はこの画面を開いている間だけ使います。保存や送信はしません。");
+ const info=element("p","名前・写真は自動保存・送信しません。残すときは「写真つき名簿」を先生が手動で保存します。");
  const status=element("p");status.setAttribute("role","status");
  const add=element("button","＋ 参加者を追加"),clear=element("button","参加者・写真を初期状態に戻す");
- add.type=clear.type="button";root.classList.add("cr-roster");root.replaceChildren(info,list,add,clear,status);
+ add.type=clear.type="button";const actions=element("div");actions.className="crepe-file-buttons";actions.append(add,clear);root.classList.add("cr-roster");root.replaceChildren(info,list,actions,status);
  function getRows(){return rows.map(({ticket,...r})=>({...r}))}
  function update(){onChange(getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})))}
  function removeURL(url){if(urls.delete(url))URL.revokeObjectURL(url)}
@@ -293,6 +305,11 @@ function mount(root,{onChange=()=>{}}={}){
  interval.addEventListener("change",()=>{r.interval=Number(interval.value);update()});
  row.append(visual,field("表示名（省略可）",name),field("段階",stage),field("一種類の上限",orderMax),field("一回の合計上限",totalMax),supplyField,field("操作方法",operation),field("候補の選び方",assist),field("走査の間隔",interval),field("写真を選ぶ（省略可）",file),removePhoto,remove);list.append(row);
  }}
+ function resetPersonal(next){
+   for(const url of urls)removeURL(url);
+   serial=0;rows=next.map(({image,...p})=>{const photo=image?URL.createObjectURL(image):"";if(photo)urls.add(photo);return {...p,id:++serial,photo,ticket:0}});
+   render();update();
+ }
  function reset(){for(const url of urls)removeURL(url);serial=0;rows=[make(1),make(2),make(3)];render();update()}
  add.onclick=()=>{if(rows.length>=12)return;rows.push(make());render();update();list.lastElementChild?.querySelector("input")?.focus()};
  clear.onclick=()=>{if(!window.confirm("入力した名前・写真と個別設定を消して、見本に戻しますか？"))return;reset();status.textContent="入力した名前・写真を消しました。"};
@@ -300,6 +317,8 @@ function mount(root,{onChange=()=>{}}={}){
  return {getRows:()=>getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})),reset,replaceCommon(next){
    for(const url of urls)removeURL(url);
    serial=0;rows=next.map(p=>({...p,id:++serial,photo:"",ticket:0}));render();update();
+ },replacePersonal(next){
+   resetPersonal(next);
  },destroy(){for(const url of urls)removeURL(url);rows=[];root.replaceChildren()}};
 }
 window.CrepeRoster=Object.freeze({mount,caps:Object.freeze(caps)});
@@ -453,7 +472,7 @@ return Object.freeze({create,roleAt,limits,validOrder});
 const $=id=>document.getElementById(id), fruits={strawberry:"いちご",banana:"バナナ",grape:"りんご"};
 const C=globalThis.CrepeMath;
 const SFX=globalThis.CrepeSound;
-const soundToggle=document.createElement("label");
+const soundToggle=document.createElement("label");soundToggle.className="crepe-sound-setting";
 const sfxCheck=document.createElement("input");sfxCheck.type="checkbox";sfxCheck.checked=!SFX.muted;
 sfxCheck.addEventListener("change",()=>{SFX.setMuted(!sfxCheck.checked);if(sfxCheck.checked)SFX.play("move");});
 soundToggle.append(sfxCheck," 効果音を鳴らす");
@@ -480,7 +499,67 @@ const exp=button("共通名簿を書き出す",()=>{
  }catch(e){exchangeNote.textContent=e.message;}
 });
 const imp=button("共通名簿を読み込む",()=>{if(!s)chooser.click()});
-exchange.append(exp,imp,chooser,exchangeNote);$("roster").after(exchange);
+const commonButtons=document.createElement("div");commonButtons.className="crepe-file-buttons";commonButtons.append(exp,imp);exchange.append(commonButtons,chooser,exchangeNote);$("roster").after(exchange);
+const crepePrivate=document.createElement("fieldset"),cpTitle=document.createElement("legend");cpTitle.textContent="写真つき名簿（クレープやさん専用）";
+const cpText=document.createElement("p");cpText.textContent="名前・写真・個別設定をこの端末に保存します。学校で認められた場所で管理してください。途中経過は含みません。消去ボタンではダウンロード済みのファイルは消えません。";
+const cpButtons=document.createElement("div");cpButtons.className="crepe-file-buttons";
+const cpNote=document.createElement("p");cpNote.setAttribute("role","status");
+const cpFile=document.createElement("input");cpFile.type="file";cpFile.accept=".json,application/json";cpFile.hidden=true;
+crepePrivate.append(cpTitle,cpText,cpButtons,cpNote,cpFile);exchange.after(crepePrivate);
+const CP_BYTES=6*1024*1024, CP_PHOTO_MAX=180000;
+const cpVisible=()=>!s&&$("modal").open&&dialogType==="settings";
+function cpClean(p){
+ const stages=[1,2,3], stage=Number(p?.stage);
+ if(!p||typeof p.name!=="string"||p.name.length>24||/[\u0000-\u001f\u007f]/.test(p.name)||!stages.includes(stage)||!["direct","left","right"].includes(p.inputMode)||!["🐰","🐻","🐦","🐿️","🐼"].includes(p.animal))throw Error("名簿の参加者設定を読み取れません。");
+ if(!Number.isInteger(p.totalMax)||p.totalMax<2||p.totalMax>[0,5,10,15][stage]||!Number.isInteger(p.lineMax)||p.lineMax<2||p.lineMax>p.totalMax)throw Error("個数の設定を読み取れません。");
+ return {name:p.name,animal:p.animal,stage,lineMax:p.lineMax,totalMax:p.totalMax,inputMode:p.inputMode,assist:p.assist==="scan"?"scan":"teacher",interval:[1500,2200,3000,4500].includes(p.interval)?p.interval:2200,takeSupply:p.takeSupply==="spare"?"spare":"exact"};
+}
+async function cpEncodePhoto(url){
+ if(!url)return null;
+ if(!url.startsWith("blob:"))throw Error("写真を保存できません。");
+ const img=new Image();img.src=url;await img.decode();
+ const scale=Math.min(1,360/Math.max(img.naturalWidth,img.naturalHeight));
+ const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",.75);
+}
+async function cpDecodePhoto(data){
+ if(data===null)return null;
+ if(typeof data!=="string"||data.length>CP_PHOTO_MAX||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data))throw Error("名簿の写真の形式が正しくありません。");
+ const bytes=Uint8Array.from(atob(data.slice(23)),c=>c.charCodeAt(0));
+ if(bytes[0]!==255||bytes[1]!==216)throw Error("名簿の写真を読み取れません。");
+ const blob=new Blob([bytes],{type:"image/jpeg"});
+ const img=await createImageBitmap(blob);const ok=img.width<=360&&img.height<=360;img.close();if(!ok)throw Error("名簿に対応していない大きさの写真が入っています。");
+ return blob;
+}
+let cpBusy=false;
+async function cpRun(action){
+ if(!cpVisible()||cpBusy)return;
+ cpBusy=true;for(const b of cpButtons.children)b.disabled=true;cpNote.textContent="処理しています。";
+ try{await action()}catch(e){cpNote.textContent=e.message||"写真つき名簿を処理できませんでした。"}finally{cpBusy=false;for(const b of cpButtons.children)b.disabled=false;}
+}
+const cpOut=button("写真つき名簿を保存",()=>{
+ if(!cpVisible()||!confirm("名前と写真を含む、このアプリ専用の名簿ファイルを保存しますか？ ファイルは暗号化されません。"))return;
+ void cpRun(async()=>{
+   const participants=await Promise.all(roster.getRows().map(async p=>({...cpClean(p),photo:await cpEncodePhoto(p.photo)})));
+   if(!cpVisible()){cpNote.textContent="中止しました。";return;}
+   const url=URL.createObjectURL(new Blob([JSON.stringify({type:"crepe-personal-roster",version:1,participants})],{type:"application/json"}));
+   const a=document.createElement("a");a.href=url;a.download="クレープやさん_写真つき名簿.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3500);
+   cpNote.textContent="写真つき名簿を保存しました。保存先をご確認ください。";
+ });
+});
+const cpIn=button("写真つき名簿を読み込む",()=>{if(cpVisible()&&!cpBusy)cpFile.click()});cpButtons.append(cpOut,cpIn);
+cpFile.addEventListener("change",()=>{
+ const f=cpFile.files?.[0];cpFile.value="";if(!f)return;
+ void cpRun(async()=>{
+   if(f.size>CP_BYTES)throw Error("6 MB以下の写真つき名簿を選んでください。");
+   let data;try{data=JSON.parse(await f.text())}catch{throw Error("JSONファイルを読み取れませんでした。");}
+   if(data?.type!=="crepe-personal-roster"||data.version!==1||!Array.isArray(data.participants)||data.participants.length<1||data.participants.length>12)throw Error("クレープやさんの写真つき名簿を選んでください。");
+   const list=await Promise.all(data.participants.map(async p=>({...cpClean(p),image:await cpDecodePhoto(p.photo)})));
+   if(!cpVisible()||!confirm(list.length+"人の写真つき名簿に入れ替えますか？ この画面の名簿・写真・個別設定を置き換えます。")){cpNote.textContent="読み込みを中止しました。";return;}
+   roster.replacePersonal(list);cpNote.textContent="写真と個別設定を読み込みました。";
+ });
+});
 chooser.addEventListener("change",async()=>{
  const file=chooser.files?.[0];chooser.value="";if(!file||s)return;
  try{
@@ -1037,7 +1116,7 @@ function render(){
  if(focused){const same=Array.from($("play").querySelectorAll("button")).find(b=>b.getAttribute("aria-label")===focused&&!b.disabled);if(same)same.focus({preventScroll:true})}
 }
 function commit(){if(!chosen()||!candidate||$("modal").open)return;run(candidate);}
-function setDialog(type){stopScan();exchange.hidden=Boolean(s);dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
+function setDialog(type){stopScan();exchange.hidden=crepePrivate.hidden=Boolean(s)||type!=="settings";dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
 $("leave").onclick=()=>{if(!confirm("今のラウンドを終えて、スタートに戻りますか？"))return;leaveRound();$("modal").close();};
 $("settings").onclick=()=>setDialog("settings");$("close").onclick=()=>$("modal").close();
 $("modal").onclose=()=>{if(s&&dialogType==="settings")render()};
