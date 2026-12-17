@@ -651,7 +651,7 @@ function create(isSample=false){
  round=R.create(roundRows);roundIndex=0;$("home").hidden=true;$("play").hidden=false;newTurn();
 }
 function run(fn){
- if(performance.now()-last<240)return;
+ if(performance.now()-last<75)return;
  last=performance.now();fn();
 }
 function target(root,caption,fn,{cls="",label=caption,disabled=false}={}){
@@ -752,7 +752,7 @@ function takeDrag(el,i){
  let pointer=null,x=0,y=0,moved=false,suppress=0,ghost=null;
  el.addEventListener("pointerdown",e=>{
   if(chosen()||pointer!==null||!e.isPrimary||e.button!==0)return;
-  pointer=e.pointerId;x=e.clientX;y=e.clientY;moved=false;
+  pointer=e.pointerId;x=e.clientX;y=e.clientY;moved=false;try{el.setPointerCapture(e.pointerId)}catch{}
  });
  el.addEventListener("pointermove",e=>{
    if(pointer!==e.pointerId)return;
@@ -777,7 +777,7 @@ function takeDrag(el,i){
   const mag=Math.hypot(towardX,towardY)||1;
   const forward=(dx*towardX+dy*towardY)/mag;
   const atPlate=e.clientX>=r.left-18&&e.clientX<=r.right+18&&e.clientY>=r.top-18&&e.clientY<=r.bottom+18;
-  if(len>=8&&(atPlate||forward>=8&&forward>=len*.52)){
+  if(len<=18||atPlate||forward>=6&&forward>=len*.36){
     const mat=plate.querySelector(".take-landing")?.getBoundingClientRect();
     const aimed=atPlate&&mat?.width&&mat?.height?[(e.clientX-mat.left)/mat.width,(e.clientY-mat.top)/mat.height]:null;
     run(()=>takePiece(i,aimed));
@@ -861,14 +861,10 @@ function renderTake(){
  const sources=document.createElement("section");sources.className="take-sources";sources.innerHTML="<h3>くだものトレー</h3>";
  const area=document.createElement("section");area.className="take-plate-area";area.innerHTML="<h3>おさら</h3>";
  const from=document.createElement("span");from.className="take-cue v10-step";
- from.textContent=correcting?"← ここに もどす":chosen()?"① くだものを えらぶ":"① トレーを タッチ";sources.append(from);
+ from.textContent=correcting?"← ここに もどす":chosen()?"① くだものを えらぶ":"タッチで １こ のせる";sources.append(from);
  const plate=document.createElement("div");plate.className="take-plate v11-plate";plate.id="take-plate";
  const cue=document.createElement("span");cue.id="take-plate-action";plate.append(cue);area.append(plate);
- function doAdd(){
-  if(s.takeSelected==null){announce("さきに くだものを えらぼう。");return;}
-  run(()=>takePiece(s.takeSelected));
- }
- if(!chosen())plate.append(button("",doAdd,"v11-plate-hit","おさらに のせる"));
+ 
  const landing=document.createElement("div");landing.className="take-landing";
  landing.dataset.many=String((s.takePlaces?.length||0)>6);plate.append(landing);
  function showTakeCue(picked){
@@ -880,14 +876,11 @@ function renderTake(){
  s.request.forEach((item,j)=>{
   const available=takeLimit(j)-s.stock[j];
   const f=target(sources,icon(item.id,true)+" "+fruits[item.id]+dots(item.id,available),()=>{
-    if(chosen()){takePiece(j);return;}
-    s.takeSelected=j;
-    for(const x of sources.querySelectorAll(".take-fruit"))x.dataset.selected=String(x===f);
-    showTakeCue(true);announce(fruits[item.id]+"を えらびました。おさらに のせよう。");
+    takePiece(j);
   },{cls:"take-fruit",label:fruits[item.id]+"を えらぶ",disabled:available<=0||correcting});
   f.dataset.selected=String(s.takeSelected===j);takeDrag(f,j);
  });
- showTakeCue(s.takeSelected!=null);
+ showTakeCue(false);
  const corrections=document.createElement("div");corrections.className="take-return";
  if(s.stock[i]){
   target(corrections,"1こ もどす",()=>returnOne(i),{cls:correcting?"v11-return":"take-small",label:fruits[r.id]+"を 1こ もどす"});
@@ -895,14 +888,14 @@ function renderTake(){
  for(const item of s.takePlaces||[]){
   const name=fruits[s.request[item.i].id], art=icon(s.request[item.i].id);
   const direct=spare&&!chosen()&&item.i===i;
-  const node=direct?button(art,()=>{if(s.takeSelected!=null&&!correcting)doAdd();else run(()=>returnOne(item.i,item));},"fig-slot",name+"を トレーに もどす"):document.createElement("span");
+  const node=direct?button(art,()=>{run(()=>returnOne(item.i,item));},"fig-slot",name+"を トレーに もどす"):document.createElement("span");
   if(direct)bindReturnDrag(node,item,sources);
   else{node.className="fig-slot";node.innerHTML=art;node.setAttribute("aria-hidden","true");}
   // Preserve loose placement while there is room; arrange a crowded plate in rows.
   node.style.left=(item.x*100)+"%";node.style.top=(item.y*100)+"%";landing.append(node);
  }
  const placed=s.request.map((item,j)=>s.stock[j]?fruits[item.id]+" "+s.stock[j]+"こ":"").filter(Boolean).join("、");
- if(placed){const readout=document.createElement("span");readout.id="take-plate-description";readout.hidden=true;readout.textContent=placed;area.append(readout);plate.querySelector(".v11-plate-hit")?.setAttribute("aria-describedby",readout.id);}
+ if(placed){const readout=document.createElement("span");readout.id="take-plate-description";readout.hidden=true;readout.textContent=placed;area.append(readout);plate.setAttribute("aria-describedby",readout.id);}
  area.append(corrections);e.append(sources,area);
  if(spare)target($("actions"),"とれた 数を たしかめる",testCount,{cls:"primary v10-main"});
 }
@@ -1078,7 +1071,7 @@ function renderWrap(){
  elt.addEventListener("pointerup",e=>{
   if(!start||e.pointerId!==start[0])return;
   const moved=Math.hypot(e.clientX-start[1],e.clientY-start[2]);start=null;
-  if(moved>=8){suppressClick=true;run(go);}
+  if(moved>=8){suppressClick=true;setTimeout(()=>suppressClick=false,350);run(go);}
  });
  elt.addEventListener("pointercancel",()=>{start=null;});
  elt.addEventListener("click",e=>{if(suppressClick){e.stopImmediatePropagation();e.preventDefault();}},true);
@@ -1109,7 +1102,7 @@ function render(){
    const pad=button("スイッチで きめる",()=>{if(activePerson().inputMode==="left")commit()},"switch");pad.id="switch-pad";pad.disabled=true;
    pad.oncontextmenu=e=>{e.preventDefault();if(activePerson().inputMode==="right")commit()};
    $("actions").append(pad);
-   $("switch-note").textContent="先生が候補を選び、本人がスイッチ枠を"+(activePerson().inputMode==="right"?"右クリック":"左クリック")+"。Space・Enter でも決められます。";
+   $("switch-note").textContent="先生が候補を選び、本人が余白か選んだ候補を"+(activePerson().inputMode==="right"?"右クリック":"左クリック")+"。Space・Enter でも決められます。";
    enableScan();
  }
  syncArt();
@@ -1126,11 +1119,33 @@ $("modal").onpointerdown=e=>bd=e.target===$("modal")&&outside(e);
 $("modal").onpointerup=e=>{if(bd&&e.target===$("modal")&&outside(e)&&dialogType==="settings")$("modal").close();bd=false};
 $("modal").onpointercancel=()=>bd=false;
 $("start").onclick=()=>create(false);$("sample").onclick=()=>create(true);
+function switchAllowed(e){
+ if(!chosen()||!candidate||document.querySelector("dialog[open]"))return false;
+ const b=e.target.closest?.("button,input,select,a,textarea,label,[contenteditable],dialog");
+ return !b||b.id==="switch-pad"||b.matches(".pick[aria-pressed=true]");
+}
+document.addEventListener("click",e=>{
+ if(!e.isTrusted||!switchAllowed(e)||e.button!==0)return;
+ const pad=e.target.closest?.("#switch-pad");
+ if(activePerson().inputMode!=="left"&&!(pad&&e.pointerType==="touch"))return;
+ e.preventDefault();e.stopImmediatePropagation();commit();
+},true);
+let rightPress=false;
+document.addEventListener("mousedown",e=>{
+ rightPress=false;
+ if(e.button!==2||!switchAllowed(e)||activePerson().inputMode!=="right")return;
+ e.preventDefault();e.stopImmediatePropagation();rightPress=true;commit();
+},true);
+document.addEventListener("contextmenu",e=>{
+ if(rightPress){rightPress=false;e.preventDefault();e.stopImmediatePropagation();return;}
+ if(!switchAllowed(e)||activePerson().inputMode!=="right"||e.pointerType==="touch")return;
+ e.preventDefault();e.stopImmediatePropagation();commit();
+},true);
 document.addEventListener("keydown",e=>{
- if(!s||$("modal").open||![" ","Enter"].includes(e.key))return;
- if(e.repeat){e.preventDefault();return}
- if(e.target.closest?.("button,input,select,a")&&e.target.id!=="switch-pad")return;
- if(chosen()&&candidate){e.preventDefault();commit()}
-});
+ if(!chosen()||!candidate||document.querySelector("dialog[open]")||![" ","Enter","NumpadEnter"].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return;
+ const b=e.target.closest?.("button,input,select,a,textarea,[contenteditable]");
+ if(b&&!b.matches(".pick,#switch-pad,#scan-start"))return;
+ e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)commit();
+},true);
 syncArt();
 </script></html>
