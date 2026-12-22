@@ -218,7 +218,7 @@ function clean(list){
  if(!Array.isArray(list)||list.length<1||list.length>12)throw Error("参加者は1〜12人です。");
  return list.map((p,i)=>{
   if(!p||typeof p.nickname!=="string"||p.nickname.length>24||/[\u0000-\u001f\u007f]/.test(p.nickname)||!Object.hasOwn(avatars,p.avatar)||!["touch","switch"].includes(p.input))throw Error("呼び名・動物・操作方法を確認してください。");
-  return {nickname:p.nickname.trim()||((i+1)+"ばん"),avatar:p.avatar,input:p.input,button:p.button==="right"?"right":"left",assist:p.assist==="scan"?"scan":"teacher",interval:intervals.includes(p.interval)?p.interval:2200};
+  return {nickname:p.nickname.trim()||((i+1)+"ばん"),avatar:p.avatar,input:p.input,button:p.button==="right"?"right":"left",assist:p.assist==="teacher"?"teacher":"scan",interval:intervals.includes(p.interval)?p.interval:2200};
  });
 }
 function parse(text){
@@ -266,7 +266,7 @@ function mount(root,{onChange=()=>{}}={}){
  function getRows(){return rows.map(({ticket,...r})=>({...r}))}
  function update(){onChange(getRows().map((r,i)=>({...r,name:r.name.trim()||((i+1)+"ばん")})))}
  function removeURL(url){if(urls.delete(url))URL.revokeObjectURL(url)}
- function make(stage=1){const id=++serial;return {id,name:"",animal:animals[(id-1)%animals.length],photo:"",stage,lineMax:caps[stage],totalMax:caps[stage],inputMode:"direct",assist:"teacher",interval:2200,takeSupply:"exact",ticket:0}}
+ function make(stage=1){const id=++serial;return {id,name:"",animal:animals[(id-1)%animals.length],photo:"",stage,lineMax:caps[stage],totalMax:caps[stage],inputMode:"direct",assist:"scan",interval:2200,takeSupply:"exact",ticket:0}}
  function fallback(r){return (rows.indexOf(r)+1)+"ばん"}
  function field(name,input){const label=element("label",name);label.append(input);return label}
  function select(options){const el=element("select");for(const [v,t] of options){const x=element("option",t);x.value=v;el.append(x)}return el}
@@ -298,7 +298,7 @@ function mount(root,{onChange=()=>{}}={}){
  });
  const removePhoto=element("button","写真を外す");removePhoto.type="button";removePhoto.disabled=!r.photo;removePhoto.onclick=()=>{r.ticket++;removeURL(r.photo);r.photo="";removePhoto.disabled=true;show();update()};
  const remove=element("button","参加者を外す");remove.type="button";remove.onclick=()=>{r.ticket++;removeURL(r.photo);rows=rows.filter(item=>item!==r);render();update();add.focus()};
- const assist=select([["teacher","先生が選ぶ"],["scan","順に光る"]]);assist.value=r.assist||"teacher";assist.disabled=r.inputMode==="direct";
+ const assist=select([["scan","自分で選ぶ（自動）"],["teacher","先生が候補を選ぶ"]]);assist.value=r.assist||"scan";assist.disabled=r.inputMode==="direct";
  const interval=select([[1500,"1.5秒"],[2200,"2.2秒"],[3000,"3秒"],[4500,"4.5秒"]]);interval.value=r.interval;interval.disabled=assist.disabled||assist.value!=="scan";
  operation.addEventListener("change",()=>{assist.disabled=r.inputMode==="direct";interval.disabled=assist.disabled||assist.value!=="scan"});
  assist.addEventListener("change",()=>{r.assist=assist.value;interval.disabled=assist.value!=="scan";update()});
@@ -492,7 +492,7 @@ const exp=button("共通名簿を書き出す",()=>{
  if(s||!confirm("呼び名を含む共通名簿を書き出しますか？ 写真と途中経過は含みません。"))return;
  try{
  const data=A.crepeOut(roster.getRows().map(p=>({...p,avatar:undefined})));
- const v=JSON.parse(data);roster.getRows().forEach((p,i)=>{v.participants[i].assist=p.assist||"teacher";v.participants[i].interval=p.interval||2200});
+ const v=JSON.parse(data);roster.getRows().forEach((p,i)=>{v.participants[i].assist=p.assist||"scan";v.participants[i].interval=p.interval||2200});
  const url=URL.createObjectURL(new Blob([A.encode(v.participants)],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download="参加者設定.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3500);
  exchangeNote.textContent="共通名簿を書き出しました。";
@@ -512,7 +512,7 @@ function cpClean(p){
  const stages=[1,2,3], stage=Number(p?.stage);
  if(!p||typeof p.name!=="string"||p.name.length>24||/[\u0000-\u001f\u007f]/.test(p.name)||!stages.includes(stage)||!["direct","left","right"].includes(p.inputMode)||!["🐰","🐻","🐦","🐿️","🐼"].includes(p.animal))throw Error("名簿の参加者設定を読み取れません。");
  if(!Number.isInteger(p.totalMax)||p.totalMax<2||p.totalMax>[0,5,10,15][stage]||!Number.isInteger(p.lineMax)||p.lineMax<2||p.lineMax>p.totalMax)throw Error("個数の設定を読み取れません。");
- return {name:p.name,animal:p.animal,stage,lineMax:p.lineMax,totalMax:p.totalMax,inputMode:p.inputMode,assist:p.assist==="scan"?"scan":"teacher",interval:[1500,2200,3000,4500].includes(p.interval)?p.interval:2200,takeSupply:p.takeSupply==="spare"?"spare":"exact"};
+ return {name:p.name,animal:p.animal,stage,lineMax:p.lineMax,totalMax:p.totalMax,inputMode:p.inputMode,assist:p.assist==="teacher"?"teacher":"scan",interval:[1500,2200,3000,4500].includes(p.interval)?p.interval:2200,takeSupply:p.takeSupply==="spare"?"spare":"exact"};
 }
 async function cpEncodePhoto(url){
  if(!url)return null;
@@ -571,20 +571,21 @@ chooser.addEventListener("change",async()=>{
  exchangeNote.textContent="共通名簿を読み込みました。段階・個数は必要に応じて設定してください。";
  }catch(e){exchangeNote.textContent=e.message;}
 });
-let scanTimer=0;
-function stopScan(){clearInterval(scanTimer);scanTimer=0;const btn=$("scan-start");if(btn)btn.textContent="走査をはじめる";}
+let scanTimer=0, lastSwitchPress=-Infinity;
+const pickFns=new WeakMap();
+function stopScan(){clearInterval(scanTimer);scanTimer=0}
+function markChoice(el,spoken=false){const fn=pickFns.get(el);if(!fn||el.disabled)return;
+ candidate=fn;for(const b of $("play").querySelectorAll(".pick"))b.setAttribute("aria-pressed",String(b===el));
+ const pad=$("switch-pad");if(pad)pad.disabled=false;
+ if(spoken)announce("「"+el.getAttribute("aria-label")+"」を えらびました。スイッチで きめよう。");}
 function enableScan(){
- const r=activePerson();if(r.assist!=="scan")return;
- const ctl=button("走査をはじめる",()=>{
-  if(scanTimer){stopScan();return;}
-  const choices=[...$("play").querySelectorAll("button.pick:not(:disabled)")].filter(x=>x.getClientRects().length);
-  if(!choices.length)return;
-  let i=0;choices[0].click();
-  scanTimer=setInterval(()=>{if(!s||$("modal").open){stopScan();return;}i=(i+1)%choices.length;choices[i].click()},r.interval||2200);
-  ctl.textContent="走査をとめる";
- });ctl.id="scan-start";$("actions").append(ctl);
- $("switch-note").textContent="「走査をはじめる」で候補が順に光ります。選びたいところでスイッチを押します。";
+ if(!chosen()||activePerson().assist!=="scan"||document.hidden||document.querySelector("dialog[open]"))return;
+ const choices=Array.from($("play").querySelectorAll("button.pick:not(:disabled)")).filter(el=>el.getClientRects().length);
+ if(!choices.length)return;let i=0;markChoice(choices[i]);
+ $("switch-note").textContent=choices.length>1?"わくが じゅんに うごきます。えらびたいときに スイッチを １かい おします。":"わくの ボタンを スイッチで きめます。";
+ if(choices.length>1)scanTimer=setInterval(()=>{if(document.hidden||document.querySelector("dialog[open]")||!choices[0].isConnected){stopScan();return}i=(i+1)%choices.length;markChoice(choices[i])},activePerson().interval||2200);
 }
+document.addEventListener("visibilitychange",()=>{stopScan();if(document.hidden){candidate=null;return}if(s&&!document.querySelector("dialog[open]"))render()});
 let round=null,roundRows=[],roundIndex=0,role=null;
 function updateRosterNote(rows){$("roster-note").textContent="参加者 "+rows.length+"人。名前・写真はこのページを閉じるまでです。";}
 function rowID(r){return String(r.id)}
@@ -656,11 +657,9 @@ function run(fn){
 }
 function target(root,caption,fn,{cls="",label=caption,disabled=false}={}){
  const e=button(caption,()=>{if(chosen()){
-  candidate=fn;
-  for(const b of $("play").querySelectorAll(".pick"))b.setAttribute("aria-pressed",String(b===e));
-  $("switch-pad").disabled=false;announce("「"+label+"」をえらびました。スイッチで きめよう。");
+  if(activePerson().assist!=="scan")markChoice(e,true);
  }else run(fn);},"pick "+cls,label);
- if(chosen())e.setAttribute("aria-pressed","false");
+ pickFns.set(e,fn);if(chosen())e.setAttribute("aria-pressed","false");
  e.disabled=disabled;root.append(e);return e;
 }
 function status(role,prompt,note){$("role").textContent=role;$("prompt").textContent=prompt;announce(note)}
@@ -1108,11 +1107,14 @@ function render(){
  syncArt();
  if(focused){const same=Array.from($("play").querySelectorAll("button")).find(b=>b.getAttribute("aria-label")===focused&&!b.disabled);if(same)same.focus({preventScroll:true})}
 }
-function commit(){if(!chosen()||!candidate||$("modal").open)return;run(candidate);}
+function commit(){if(!chosen()||!candidate||document.hidden||document.querySelector("dialog[open]")||performance.now()-lastSwitchPress<325)return;
+ const fn=candidate;lastSwitchPress=performance.now();stopScan();candidate=null;fn();
+ if(!candidate&&s&&chosen()&&!document.querySelector("dialog[open]"))enableScan();
+}
 function setDialog(type){stopScan();exchange.hidden=crepePrivate.hidden=Boolean(s)||type!=="settings";dialogType=type;$("dialog-title").textContent=type==="settings"?"設定":"変更注文";$("prefs").hidden=type!=="settings";$("change").hidden=type!=="change";$("during").hidden=!s;$("roster").hidden=Boolean(s);$("roster-note").hidden=Boolean(s);$("modal").showModal();}
 $("leave").onclick=()=>{if(!confirm("今のラウンドを終えて、スタートに戻りますか？"))return;leaveRound();$("modal").close();};
 $("settings").onclick=()=>setDialog("settings");$("close").onclick=()=>$("modal").close();
-$("modal").onclose=()=>{if(s&&dialogType==="settings")render()};
+$("modal").onclose=()=>{if(s){render();const heading=$("prompt");heading.tabIndex=-1;heading.focus({preventScroll:true})}};
 let bd=false;
 const outside=e=>{const r=$("modal").getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
 $("modal").onpointerdown=e=>bd=e.target===$("modal")&&outside(e);
@@ -1122,7 +1124,7 @@ $("start").onclick=()=>create(false);$("sample").onclick=()=>create(true);
 function switchAllowed(e){
  if(!chosen()||!candidate||document.querySelector("dialog[open]"))return false;
  const b=e.target.closest?.("button,input,select,a,textarea,label,[contenteditable],dialog");
- return !b||b.id==="switch-pad"||b.matches(".pick[aria-pressed=true]");
+ return !b||b.id==="switch-pad"||(activePerson().assist==="scan"?b.matches(".pick"):b.matches(".pick[aria-pressed=true]"));
 }
 document.addEventListener("click",e=>{
  if(!e.isTrusted||!switchAllowed(e)||e.button!==0)return;
@@ -1142,9 +1144,9 @@ document.addEventListener("contextmenu",e=>{
  e.preventDefault();e.stopImmediatePropagation();commit();
 },true);
 document.addEventListener("keydown",e=>{
- if(!chosen()||!candidate||document.querySelector("dialog[open]")||![" ","Enter","NumpadEnter"].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!chosen()||!candidate||document.hidden||document.querySelector("dialog[open]")||![" ","Enter","NumpadEnter"].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return;
  const b=e.target.closest?.("button,input,select,a,textarea,[contenteditable]");
- if(b&&!b.matches(".pick,#switch-pad,#scan-start"))return;
+ if(b&&!b.matches(".pick,#switch-pad,#start,#sample"))return;
  e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)commit();
 },true);
 syncArt();
