@@ -1,13 +1,13 @@
 {
   "applicationId": "FruitHarvest",
   "displayName": "くだもの収穫",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "entrypoint": "index.html",
   "download": "https://kamekamelab.github.io/fruit-harvest/?download=1",
-  "artifactSha256": "927087c168edf843c3dfe41b1ce047aa31b56ebe475d7780a1b4a72eb1fc3653",
-  "trainingDemoSha256": "5c88c318d90246d6b571e03258bc64b744aedf50f70edeb5a0d2dc9e6209bc84",
-  "trainingDemoEntrypointSha256": "2ee207c4b3e2387f561b44f0e11f704afd9422356e7797c6c4035febebf4173b",
+  "artifactSha256": "76814f4d39fd53dd0fa18659c6f8b1bc676bf727f7c071baf33b78ba36e47df4",
+  "trainingDemoSha256": "fbc202bf8eb8b88dd5c8d9d69e9f590a5488c6e52d7c9fad8dc564acba7829fb",
+  "trainingDemoEntrypointSha256": "3cdef9cbba1d7c79970010b3158f38d19eeda4b680292c16345bfdf99fae8aeb",
   "previousRelease": "https://github.com/kamekamelab/fruit-harvest/releases/tag/v1.8.0",
-  "entrypointSha256": "0e105e702ab425171d710728a7e4acc1eb36796fcb42ee7657f7e4d7cc7fa733",
+  "entrypointSha256": "cbb1ff639ab3b41573290d011ea7db8fdf4346f25c15ad231a99e9e34be88c91",
   "baseSha256": "660cfc1b2bdd763967180ee894e0618ab103e3dc9a3ec45186ff9bd89257cf9f"
 }

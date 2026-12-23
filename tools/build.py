@@ -7,8 +7,8 @@ if not __debug__:raise RuntimeError('Run without -O to enable release checks.')
 sys.dont_write_bytecode=True
 HERE=Path(__file__).resolve().parent
 OUT=HERE.parent/'dist'
-import patch_controls, patch_privacy
-VERSION="1.8.1"
+import patch_controls, patch_privacy, patch_scan
+VERSION="1.8.3"
 ORIGIN='660cfc1b2bdd763967180ee894e0618ab103e3dc9a3ec45186ff9bd89257cf9f'
 BASE_PATH='assets/base-v1.8.0.txt'
 def hash_(b):return hashlib.sha256(b).hexdigest()
@@ -77,8 +77,10 @@ def write(path,b):
 def build():
  source=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/BASE_PATH
  base=source.read_bytes();assert hash_(base)==ORIGIN
- common=patch_controls.patch(base.decode()).replace('v1.8.0','v'+VERSION)
- mainHTML=main(common).encode();demoHTML=demo(common).encode()
+ previousMain=patch_scan.restore(base,'main')
+ previousDemo=patch_scan.restore(base,'demo')
+ mainHTML=patch_scan.patch(previousMain).encode()
+ demoHTML=patch_scan.patch(previousDemo,True,previousMain).encode()
  write(OUT/'hosted'/BASE_PATH,base)
  for demoFlag,target in [(False,mainHTML),(True,demoHTML)]:
   entry='training-demo/index.html' if demoFlag else 'index.html'
