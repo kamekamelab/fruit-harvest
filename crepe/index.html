@@ -645,9 +645,10 @@ function button(text,fn,cls="",label=""){const e=document.createElement("button"
 function chosen(){return s&&s.phase!=="roundEnd"&&["left","right"].includes(activePerson().inputMode)}
 function total(ary){return ary.reduce((n,r)=>n+r.count,0)}
 function announce(t){$("note").textContent=t}
+const sampleNames=Object.freeze(['ばんり','かい','しおん']);
 function create(isSample=false){
  trial=isSample;
- roundRows=(trial?[{id:"sample-a",name:"サンプル A",photo:"",stage:2,lineMax:5,totalMax:10,inputMode:"direct",takeSupply:"spare"},{id:"sample-b",name:"サンプル B",photo:"",stage:2,lineMax:5,totalMax:10,inputMode:"direct",takeSupply:"spare"}]:roster.getRows()).map((r,i)=>fromInput({...r,name:String(r.name??"").trim()||(i+1)+"ばん"}));
+ roundRows=(trial?sampleNames.map((name,i)=>({id:["sample-a","sample-b","sample-c"][i],name,photo:"",stage:2,lineMax:5,totalMax:10,inputMode:"direct",takeSupply:"spare"})):roster.getRows()).map((r,i)=>fromInput({...r,name:String(r.name??"").trim()||(i+1)+"ばん"}));
  if(!roundRows.length){setDialog("settings");return}
  round=R.create(roundRows);roundIndex=0;$("home").hidden=true;$("play").hidden=false;newTurn();
 }

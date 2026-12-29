@@ -5,8 +5,8 @@
   "entrypoint": "index.html",
   "download": "https://kamekamelab.github.io/fruit-harvest/?download=1",
   "artifactSha256": "76814f4d39fd53dd0fa18659c6f8b1bc676bf727f7c071baf33b78ba36e47df4",
-  "trainingDemoSha256": "fbc202bf8eb8b88dd5c8d9d69e9f590a5488c6e52d7c9fad8dc564acba7829fb",
-  "trainingDemoEntrypointSha256": "3cdef9cbba1d7c79970010b3158f38d19eeda4b680292c16345bfdf99fae8aeb",
+  "trainingDemoSha256": "d028f0803052abc627628feb114c3ced71f055c68bf755e7c30f712e8eedf80a",
+  "trainingDemoEntrypointSha256": "e273dae32a3f0949b5e5a6cd28faff3f62c7a211fba81023fe4775c383d72f79",
   "previousRelease": "https://github.com/kamekamelab/fruit-harvest/releases/tag/v1.8.0",
   "entrypointSha256": "cbb1ff639ab3b41573290d011ea7db8fdf4346f25c15ad231a99e9e34be88c91",
   "baseSha256": "660cfc1b2bdd763967180ee894e0618ab103e3dc9a3ec45186ff9bd89257cf9f"

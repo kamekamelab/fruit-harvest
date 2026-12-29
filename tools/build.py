@@ -47,6 +47,16 @@ def demo(s):
   assert k not in s,k
  return s
 
+def sample_names(s):
+ # Touch only the training version, never the classroom roster. Extra seats use numbers rather than inventing names.
+ return (rep(rep(rep(rep(rep(rep(s,
+  'Array.from({length:3},(_,i)=>({name:(i+1)+"ばん",photo:null', '["ばんり","かい","しおん"].map(name=>({name,photo:null'),
+  'name:Array.from({length:12},(_,i)=>(i+1)+"ばん").find(', 'name:["ばんり","かい","しおん",...Array.from({length:9},(_,i)=>(i+4)+"ばん")].find('),
+  'サンプル用の番号であそびます。','見本の３人であそびます。'),
+  '番号を見て、じゅんばんにあそびます。','名前を見て、じゅんばんにあそびます。'),
+  '次の人の番号を中央に表示します。','次の人の名前を中央に表示します。'),
+  'label.textContent="番号"','label.textContent="名前"'))
+
 def main(s):
  s=patch_privacy.patch(s)
  s=s.replace('名前・写真は、この端末だけで使います。外部には送信しません。写真や参加者をはずすと、つづきのゲームにも今の参加者一覧が反映されます。保存済みの設定ファイルは変わりません。写真や名前を含むファイルは、必要に応じて別に削除してください。','名前・写真を外部に送信しません。設定ファイルは暗号化されないため、保存先と取り扱いにご注意ください。')
@@ -80,7 +90,7 @@ def build():
  previousMain=patch_scan.restore(base,'main')
  previousDemo=patch_scan.restore(base,'demo')
  mainHTML=patch_scan.patch(previousMain).encode()
- demoHTML=patch_scan.patch(previousDemo,True,previousMain).encode()
+ demoHTML=sample_names(patch_scan.patch(previousDemo,True,previousMain)).encode()
  write(OUT/'hosted'/BASE_PATH,base)
  for demoFlag,target in [(False,mainHTML),(True,demoHTML)]:
   entry='training-demo/index.html' if demoFlag else 'index.html'

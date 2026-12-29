@@ -3,7 +3,7 @@
 森の果物とカラス、畑の野菜とうさぎを選び、みんなで16個の作物を集める協力ゲームです。
 
 - [ブラウザで遊ぶ](https://kamekamelab.github.io/fruit-harvest/)
-- [研修用サンプル](https://kamekamelab.github.io/fruit-harvest/training-demo/)（番号でプレイ・写真や設定ファイルの利用なし・自動保存なし）
+- [研修用サンプル](https://kamekamelab.github.io/fruit-harvest/training-demo/)（見本名：ばんり・かい・しおん・写真や設定ファイルの利用なし・自動保存なし）
 - [オフライン版を保存する](https://kamekamelab.github.io/fruit-harvest/?download=1) ／ [研修用サンプルを保存する](https://kamekamelab.github.io/fruit-harvest/training-demo/?download=1)
 - ブラウザは WebGL 2 対応が必要です。旧版の [v1.8.0](https://github.com/kamekamelab/fruit-harvest/releases/tag/v1.8.0) とは参加者データの保存方法が異なります。
 

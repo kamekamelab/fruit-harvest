@@ -50,7 +50,7 @@ def privacy(p,demo):
  assert p.locator('#switchButtonSetting').input_value()=='left'
  if demo:
   assert p.locator('input[type=file],#saveSettings,#loadSettings,#keepRoster,#clearRoster').count()==0
-  assert p.locator('#participants input[type=text]').evaluate_all('(xs)=>xs.every(x=>x.readOnly) && xs.map(x=>x.value).join()==="1ばん,2ばん,3ばん"')
+  assert p.locator('#participants input[type=text]').evaluate_all('(xs)=>xs.every(x=>x.readOnly) && xs.map(x=>x.value).join()==="ばんり,かい,しおん"')
   assert p.evaluate('typeof FruitHarvest.data.save')=='undefined'
  else:
   assert p.locator('#keepRoster').count()==1 and not p.locator('#keepRoster').is_checked()
